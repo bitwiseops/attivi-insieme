@@ -1,4 +1,6 @@
-# Long Life Hack 2026
+# Attivi Insieme
+
+*Chi viene?*
 
 Progetto sviluppato durante il Long Life Hack (Beautiful Hack 2026), MAXXI, Roma, 2 dicembre 2026.
 
