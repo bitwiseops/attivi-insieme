@@ -411,3 +411,15 @@ h1 { font-weight: 700; letter-spacing: -0.03em; }
 .avatar-mappa.arrivato { animation: respiro 500ms ease-out; }
 .pin-fermo { cursor: default; }
 .mappa-mini .maplibregl-ctrl-attrib { font-size: 11px; }
+
+/* ── Persone del parco ── */
+.barre-binario { display: flex; }
+.barre-pieno { border-radius: 0; }
+.barre-tornate { background: var(--pino); }
+.barre-nuove { background: var(--sole); }
+.barre-legenda { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.5rem; font-size: 1rem; color: var(--testo-2); }
+.segno { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--linea); }
+.segno-tornate { background: var(--pino); }
+.segno-nuove { background: var(--sole); margin-left: 0.5rem; }
+.tile-dettaglio { font-size: 1rem; font-weight: 400; }
+.raggiunta { font-weight: 700; }

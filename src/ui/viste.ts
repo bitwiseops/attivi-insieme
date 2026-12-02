@@ -1,6 +1,6 @@
 // Viste di Attivi Insieme. Una schermata, un'azione principale.
 import { ATTIVITA, FASCE, RITMI, trovaAttivita, type Fascia, type Ritmo } from "../core/catalogo";
-import { distanzaKm, finito, minutiAPiedi, minutiEvento, minutiPerParco, parchiVicini, proponi, type Evento, type Proposta } from "../core/proposte";
+import { distanzaKm, finito, minutiAPiedi, parchiVicini, personePerParco, presenti, proponi, type Evento, type Proposta } from "../core/proposte";
 import { codificaInvito, decodificaInvito } from "../core/invito";
 import { promemoria } from "../core/promemoria";
 import { QUARTIERI } from "../core/quartieri";
@@ -298,9 +298,9 @@ export function vistaProposte(): Vista {
     }
   });
 
-  const minuti = minutiPerParco(s.eventi.filter((e) => Date.now() - new Date(e.inizio).getTime() < 7 * 86_400_000 && new Date(e.inizio).getTime() <= Date.now()));
   const vicini = parchiVicini(casa, PARCHI, 5);
-  const top = vicini.map((p) => ({ p, n: minuti.get(p.id) ?? 0 })).sort((a, b) => b.n - a.n)[0];
+  const statistiche = personePerParco(s.eventi, new Date());
+  const top = vicini.map((p) => ({ p, n: statistiche.get(p.id) ?? { persone: 0, nuove: 0, tornate: 0 } })).sort((a, b) => b.n.persone - a.n.persone)[0];
 
   const main = el("main", { class: "vista vista-proposte", id: "contenuto" });
   main.append(
@@ -321,8 +321,9 @@ export function vistaProposte(): Vista {
         "a",
         { class: "card tile tile-sole", href: "#/parco" },
         el("span", { class: "etichetta" }, T.proposte.ilParco),
-        el("strong", { class: "tile-numero" }, numero.format(top?.n ?? 0)),
-        el("span", {}, `minuti a ${top?.p.nome ?? "il tuo parco"}`),
+        el("strong", { class: "tile-numero" }, numero.format(top?.n.persone ?? 0)),
+        el("span", {}, "persone questa settimana"),
+        el("span", { class: "tile-dettaglio" }, `${T.parco.nuove(top?.n.nuove ?? 0)} · ${T.parco.tornate(top?.n.tornate ?? 0)}`),
       ),
       el("a", { class: "card tile", href: "#/profilo/1" }, icona("profilo", 28), el("span", {}, T.proposte.profilo)),
       el("a", { class: "card tile", href: "#/come" }, icona("info", 28), el("span", {}, T.come.titolo)),
@@ -463,7 +464,7 @@ export function vistaSfida(id: string): Vista {
   const visti = new Set<string>(e.partecipanti);
 
   const arrivati = el("div", { "aria-live": "polite" }, elencoArrivati(e));
-  const minuti = el("output", { class: "numero-medio", "aria-live": "polite" }, numero.format(minutiEvento(e)));
+  const raggiunta = el("output", { class: "raggiunta", "aria-live": "polite" }, T.sfida.raggiunta(e.partecipanti.length));
   const stato = el("p", { class: "messaggio", role: "status" });
   const contenitore = el("div", { class: "mappa-mini", role: "region", "aria-label": `Mappa: ${parco}, le persone che arrivano` });
   const mappa = montaMiniMappa(contenitore, e, undefined, (mm) => e.partecipanti.forEach((n) => mm.arriva(n, { subito: true })));
@@ -473,11 +474,12 @@ export function vistaSfida(id: string): Vista {
     if (!agg) return false;
     for (const n of agg.partecipanti) if (!visti.has(n)) { visti.add(n); mappa.get()?.arriva(n); }
     arrivati.replaceChildren(elencoArrivati(agg));
-    if (minuti.textContent !== numero.format(minutiEvento(agg))) {
-      minuti.textContent = numero.format(minutiEvento(agg));
-      minuti.classList.remove("respiro");
-      void minuti.offsetWidth;
-      minuti.classList.add("respiro");
+    const testo = T.sfida.raggiunta(agg.partecipanti.length);
+    if (raggiunta.textContent !== testo) {
+      raggiunta.textContent = testo;
+      raggiunta.classList.remove("respiro");
+      void raggiunta.offsetWidth;
+      raggiunta.classList.add("respiro");
     }
     return true;
   };
@@ -515,7 +517,7 @@ export function vistaSfida(id: string): Vista {
         "div",
         { class: "scheda-mappa-testo" },
         el("p", { class: "riga-att" }, el("span", { class: "card-icona" }, icona(att.icona, 24)), el("span", {}, el("strong", {}, att.nome), el("br"), parco)),
-        el("p", { class: "riga-numeri" }, el("span", { class: "stato-pill live" }, el("span", { class: "punto", "aria-hidden": "true" }), quando(e)), el("span", { class: "minuti-pill" }, minuti, " min insieme")),
+        el("p", { class: "riga-numeri" }, el("span", { class: "stato-pill live" }, el("span", { class: "punto", "aria-hidden": "true" }), quando(e)), el("span", { class: "minuti-pill" }, icona("persone", 18), raggiunta)),
       ),
     ),
     el("h2", {}, T.sfida.arrivati),
@@ -584,10 +586,9 @@ export function vistaNotifica(id?: string): Vista {
   const p = parcoDi(e);
   const casa = { lat: p.lat - 0.0034, lon: p.lon - 0.0042 }; // Gianni abita a pochi minuti
   const piedi = minutiAPiedi(distanzaKm(casa, p));
-  const settimana = s.eventi.filter((x) => x.parco === e.parco && Date.now() - new Date(x.inizio).getTime() < 7 * 86_400_000);
-  const totale = () => settimana.reduce((t, x) => t + minutiEvento(leggi().eventi.find((y) => y.id === x.id) ?? x), 0);
+  const totale = () => presenti(leggi().eventi.find((x) => x.id === e.id) ?? e).length;
   const ci = e.partecipanti.includes(VICINO);
-  const minuti = el("output", { class: "numero-medio", "aria-live": "polite" }, numero.format(totale()));
+  const minuti = el("output", { class: "numero-medio", "aria-live": "polite" }, numero.format(totale() + (ci ? 0 : 1)));
   const conferma = el("p", { class: "messaggio", role: "status" }, ci ? T.sfida.ciVediamo : "");
   const quanti = () => (leggi().eventi.find((x) => x.id === e.id) ?? e).partecipanti.filter((x) => x !== VICINO).length + 1;
   const gia = el("span", {}, `${quanti()} ci ${quanti() === 1 ? "è" : "sono"} già`);
@@ -600,9 +601,9 @@ export function vistaNotifica(id?: string): Vista {
 
   const vengo = el("button", { class: "btn btn-primario", type: "button", hidden: ci }, icona("persone"), el("span", {}, T.proposte.vengo));
   vengo.addEventListener("click", () => {
-    const prima = totale();
     modifica((st) => st.eventi.find((x) => x.id === e.id)!.partecipanti.push(VICINO), false);
     const dopo = totale();
+    const prima = dopo;
     vengo.hidden = true;
     conferma.textContent = T.sfida.ciVediamo;
     mappa.get()?.arriva(VICINO, { da: casa, durataMs: 3200 });
@@ -615,6 +616,7 @@ export function vistaNotifica(id?: string): Vista {
     };
     requestAnimationFrame(passo);
     minuti.classList.add("respiro");
+    (minuti.parentElement!.previousElementSibling as HTMLElement).textContent = "Siete in";
   });
 
   const nodo = vista(
@@ -637,7 +639,7 @@ export function vistaNotifica(id?: string): Vista {
     ),
     vengo,
     conferma,
-    el("div", { class: "contatore-sfida compatto" }, el("span", {}, T.notifica.parcoCresce(parco)), el("span", {}, minuti, " minuti")),
+    el("div", { class: "contatore-sfida compatto" }, el("span", {}, ci ? "Siete in" : "Con te sareste in"), el("span", {}, minuti, " al parco")),
     avvertenza(),
   );
   return {
@@ -650,27 +652,24 @@ export function vistaNotifica(id?: string): Vista {
       for (const n of (leggi().eventi.find((x) => x.id === e.id) ?? e).partecipanti) {
         if (n !== VICINO && !sullaMappa.has(n)) { sullaMappa.add(n); mappa.get()?.arriva(n); }
       }
-      if (vengo.hidden === false) minuti.textContent = numero.format(totale());
+      minuti.textContent = numero.format(totale() + (vengo.hidden ? 0 : 1));
       return true;
     },
     pulisci: () => mappa.distruggi(),
   };
 }
 
-// ───────────────────────── I minuti dei parchi ─────────────────────────
+// ───────────────────────── Chi viene al parco ──────────────────────────
 
 export function vistaParco(): Vista {
   const s = leggi();
   if (!s.profilo) return vistaBenvenuto();
   const casa = QUARTIERI.find((q) => q.id === s.profilo!.quartiere)!;
   const vicini = parchiVicini(casa, PARCHI, 5);
-  const settimana = s.eventi.filter((e) => {
-    const t = new Date(e.inizio).getTime();
-    return t <= Date.now() && Date.now() - t < 7 * 86_400_000;
-  });
-  const m = minutiPerParco(settimana);
-  const righe = vicini.map((p) => ({ p, n: m.get(p.id) ?? 0 })).sort((a, b) => b.n - a.n);
-  const max = Math.max(1, ...righe.map((r) => r.n));
+  const m = personePerParco(s.eventi, new Date());
+  const zero = { persone: 0, nuove: 0, tornate: 0 };
+  const righe = vicini.map((p) => ({ p, n: m.get(p.id) ?? zero })).sort((a, b) => b.n.persone - a.n.persone);
+  const max = Math.max(1, ...righe.map((r) => r.n.persone));
   const nodo = vista(
     T.parco.titolo,
     "#/proposte",
@@ -683,8 +682,14 @@ export function vistaParco(): Vista {
           "li",
           {},
           el("span", { class: "barre-nome" }, p.nome),
-          el("span", { class: "barre-binario", "aria-hidden": "true" }, el("span", { class: "barre-pieno", style: `width:${(n / max) * 100}%` })),
-          el("span", { class: "barre-valore" }, T.parco.minuti(numero.format(n))),
+          el("span", { class: "barre-valore" }, T.parco.persone(n.persone)),
+          el(
+            "span",
+            { class: "barre-binario", "aria-hidden": "true" },
+            el("span", { class: "barre-pieno barre-tornate", style: `width:${(n.tornate / max) * 100}%` }),
+            el("span", { class: "barre-pieno barre-nuove", style: `width:${(n.nuove / max) * 100}%` }),
+          ),
+          el("span", { class: "barre-legenda" }, el("span", { class: "segno segno-tornate" }), T.parco.tornate(n.tornate), el("span", { class: "segno segno-nuove" }), T.parco.nuove(n.nuove)),
         ),
       ),
     ),

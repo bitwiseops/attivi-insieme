@@ -28,10 +28,10 @@ Web app per telefono, un solo dispositivo, nessun server. Dati salvati solo in `
 | Scheda attività validata | `#/attivita/:id` | `vistaAttivita` |
 | Lancia la sfida | `#/lancia` | `vistaLancia` |
 | Sfida partita: arrivano Lina e Franco (simulati), minuti insieme, "Porta qualcuno" | `#/sfida/:id` | `vistaSfida` |
-| Vista del vicino (Gianni): notifica + Vengo, i minuti del parco salgono | `#/notifica` | `vistaNotifica` |
+| Vista del vicino (Gianni): notifica + Vengo, cammina verso il parco sulla mappa | `#/notifica` | `vistaNotifica` |
 | Scena a due telefoni (usata dalla presentazione): `?scena` toglie la barra demo, `#/prepara` imposta Maria al Flaminio | `/?scena#/prepara`, `/?scena#/notifica` | `src/main.ts`, `preparaScena` in `archivio.ts` |
 | Apripista (Rosa): persone da sentire (solo con consenso) + appuntamenti fissi | `#/apripista` | `vistaApripista` |
-| I minuti dei parchi (confronto tra parchi, mai tra persone) | `#/parco` | `vistaParco` |
+| Chi viene al parco: persone, nuove, tornate negli ultimi 7 giorni (mai tra persone) | `#/parco` | `vistaParco` |
 | Invito da link, senza profilo | `#/invito/:codice` | `vistaInvito`, `src/core/invito.ts` |
 | Come funziona + "Ricomincia la demo" | `#/come` | `vistaCome` |
 
@@ -39,7 +39,7 @@ La barra in alto (Io / Un vicino / Apripista) cambia punto di vista ed è in `sr
 
 **Logica pura e testata** (`src/core/`, nessun DOM):
 - `catalogo.ts`: 6 attività con colore, versione con appoggio, scheda "validata" (di esempio).
-- `proposte.ts`: regole deterministiche (raggio 1,5 km, gusti, ritmo, orario, presenze, apripista) e minuti per parco.
+- `proposte.ts`: regole deterministiche (raggio 1,5 km, gusti, ritmo, orario, presenze, apripista) e persone per parco (nuove/tornate, `personePerParco`).
 - `promemoria.ts`: abituale (≥3 presenze in 4 settimane) assente da ≥7 giorni, solo con consenso.
 - `invito.ts`: codifica/decodifica validata del link "Porta qualcuno".
 - `quartieri.ts`: 11 quartieri di Roma, **Flaminio (MAXXI) è il predefinito**.
@@ -91,7 +91,7 @@ cartella `images/` alla radice con questi nomi:
 5. **Rilettura dei testi** di `src/core/testi.ts` da parte di chi non li ha scritti (obbligo in `AGENTS.md`).
 6. **Prove del pitch con cronometro**: 20 s problema, ~1:45 demo, 30 s video, chiusura.
    Percorso consigliato: slide 5 della presentazione → Maria tocca "Lancia la sfida" →
-   Gianni tocca "Vengo" → Maria lo vede arrivare. Per mappa e apripista usare l'app a schermo intero.
+   Gianni tocca "Vengo" → Maria lo vede arrivare sulla mappa. Per mappa e apripista usare l'app a schermo intero.
 7. **Idee se resta tempo**: mini-mappa nella schermata della sfida con le persone che arrivano;
    pulsante "Ascolta" anche nella presentazione.
 

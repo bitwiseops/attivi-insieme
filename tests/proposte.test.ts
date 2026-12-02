@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ATTIVITA } from "../src/core/catalogo";
 import { promemoria, type Persona } from "../src/core/promemoria";
-import { distanzaKm, minutiEvento, minutiPerParco, parchiVicini, proponi, RAGGIO_KM, type Evento, type Parco, type Preferenze } from "../src/core/proposte";
+import { distanzaKm, parchiVicini, personePerParco, presenti, proponi, RAGGIO_KM, type Evento, type Parco, type Preferenze } from "../src/core/proposte";
 import { QUARTIERI } from "../src/core/quartieri";
 import dati from "../data/parchi-roma.json";
 
@@ -73,13 +73,23 @@ describe("proposte", () => {
   });
 });
 
-describe("minuti del parco", () => {
-  it("chi lancia e chi si unisce valgono la durata ciascuno", () => {
-    expect(minutiEvento(ev({ durataMin: 45, partecipanti: ["a", "b"] }))).toBe(135);
+describe("persone del parco", () => {
+  it("chi lancia conta una volta sola", () => {
+    expect(presenti(ev({ lanciataDa: "Lina", partecipanti: ["Lina", "Ada"] }))).toEqual(["Lina", "Ada"]);
   });
-  it("si sommano per parco, mai per persona", () => {
-    const m = minutiPerParco([ev({ parco: "p1" }), ev({ parco: "p1", partecipanti: ["x"] }), ev({ parco: "p3" })]);
-    expect(Object.fromEntries(m)).toEqual({ p1: 90, p3: 30 });
+  it("distingue persone nuove e persone tornate, per parco", () => {
+    const m = personePerParco([
+      ev({ parco: "p1", inizio: "2026-11-20T10:00", lanciataDa: "Lina", partecipanti: ["Ada"] }),
+      ev({ parco: "p1", inizio: "2026-11-30T10:00", lanciataDa: "Lina", partecipanti: ["Bruno", "Carla"] }),
+      ev({ parco: "p1", inizio: "2026-12-01T10:00", lanciataDa: "Ada", partecipanti: ["Bruno"] }),
+      ev({ parco: "p3", inizio: "2026-12-01T10:00", lanciataDa: "Lina", partecipanti: [] }),
+    ], adesso);
+    expect(m.get("p1")).toEqual({ persone: 4, nuove: 2, tornate: 2 });
+    expect(m.get("p3")).toEqual({ persone: 1, nuove: 1, tornate: 0 });
+  });
+  it("ignora gli eventi futuri e i parchi senza nessuno nel periodo", () => {
+    const m = personePerParco([ev({ parco: "p1", inizio: "2026-12-05T10:00" }), ev({ parco: "p3", inizio: "2026-11-01T10:00" })], adesso);
+    expect(m.size).toBe(0);
   });
 });
 

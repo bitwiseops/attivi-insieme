@@ -136,14 +136,39 @@ export function parchiVicini(casa: Luogo, parchi: readonly Parco[], quanti = 6):
     .slice(0, quanti);
 }
 
-/** Minuti fatti insieme: ogni partecipante (incluso chi lancia) vale la durata. */
-export function minutiEvento(e: Evento): number {
-  return (e.partecipanti.length + 1) * e.durataMin;
+/** Chi c'era a un evento: chi l'ha lanciato più chi si è unito. */
+export function presenti(e: Evento): string[] {
+  return [e.lanciataDa, ...e.partecipanti.filter((n) => n !== e.lanciataDa)];
 }
 
-/** Minuti del parco, sommati sugli eventi. Solo totali collettivi. */
-export function minutiPerParco(eventi: readonly Evento[]): Map<string, number> {
-  const m = new Map<string, number>();
-  for (const e of eventi) m.set(e.parco, (m.get(e.parco) ?? 0) + minutiEvento(e));
-  return m;
+export interface PersoneParco {
+  persone: number; // persone diverse venute nel periodo
+  nuove: number; // venute nel periodo e mai prima in quel parco
+  tornate: number; // venute nel periodo ed erano già venute prima
+}
+
+/**
+ * Persone di un parco negli ultimi `giorni` fino ad `adesso`. Conta soltanto
+ * presenze dichiarate ("Vengo"), aggregate per parco: nessun dato per persona
+ * esce da qui e nessuna persona viene confrontata con un'altra.
+ */
+export function personePerParco(eventi: readonly Evento[], adesso: Date, giorni = 7): Map<string, PersoneParco> {
+  const fine = adesso.getTime();
+  const inizio = fine - giorni * 86_400_000;
+  const prima = new Map<string, Set<string>>();
+  const ora = new Map<string, Set<string>>();
+  for (const e of eventi) {
+    const t = new Date(e.inizio).getTime();
+    if (t > fine) continue;
+    const m = t >= inizio ? ora : prima;
+    if (!m.has(e.parco)) m.set(e.parco, new Set());
+    for (const n of presenti(e)) m.get(e.parco)!.add(n);
+  }
+  const out = new Map<string, PersoneParco>();
+  for (const [parco, chi] of ora) {
+    const gia = prima.get(parco) ?? new Set<string>();
+    const tornate = [...chi].filter((n) => gia.has(n)).length;
+    out.set(parco, { persone: chi.size, nuove: chi.size - tornate, tornate });
+  }
+  return out;
 }

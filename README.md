@@ -4,7 +4,7 @@
 
 Progetto sviluppato durante il Long Life Hack (Beautiful Hack 2026), MAXXI, Roma, 2 dicembre 2026. Challenge 1, Welfare & Comunità.
 
-Oggi al parco chi ha più di 65 anni sta seduto a guardare. Attivi Insieme è un servizio pubblico che rende normale muoversi insieme nei parchi che i Comuni hanno già attrezzato: propone attività leggere vicino a casa in base alle sole preferenze dichiarate, e chiunque può lanciare una sfida dal proprio parco a cui gli altri si uniscono con un tocco. I minuti fatti insieme fanno crescere il parco del quartiere; volontari coetanei, gli apripista, garantiscono che ci sia sempre qualcuno a cui unirsi.
+Oggi al parco chi ha più di 65 anni sta seduto a guardare. Attivi Insieme è un servizio pubblico che rende normale muoversi insieme nei parchi che i Comuni hanno già attrezzato: propone attività leggere vicino a casa in base alle sole preferenze dichiarate, e chiunque può lanciare una sfida dal proprio parco a cui gli altri si uniscono con un tocco. Ogni parco vede quante persone arrivano, quante sono nuove e quante tornano; volontari coetanei, gli apripista, garantiscono che ci sia sempre qualcuno a cui unirsi.
 
 > Attività leggere di comunità: non sostituiscono il medico. Per ogni dubbio chiedi al tuo medico o al farmacista. Ti senti male? Fermati. Emergenza: 112.
 

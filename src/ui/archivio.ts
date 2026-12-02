@@ -41,6 +41,7 @@ function minutiFa(m: number): string {
   return isoLocale(new Date(Date.now() - m * 60_000));
 }
 
+const NUOVI = ["Teresa", "Gino", "Ornella", "Vito", "Luisa"];
 const NOMI = ["Lina", "Franco", "Ada", "Tonino", "Pina", "Sergio", "Carla", "Bruno", "Nella", "Mario", "Iole", "Renato"];
 
 /** Eventi sintetici attorno a ogni quartiere, relativi ad adesso. */
@@ -64,11 +65,11 @@ export function eventiDemo(): Evento[] {
     // Una sfida spontanea già in corso
     const att = qi % 2 ? "ballo" : "bocce";
     eventi.push({ id: id(), attivita: att, parco: d.id, inizio: minutiFa(10), durataMin: 60, ritmo: ritmoDi(att), tipo: "sfida", lanciataDa: NOMI[(qi + 7) % NOMI.length], partecipanti: nomi(2, qi + 8) });
-    // Storico dell'ultima settimana, per i minuti dei parchi
+    // Storico di tre settimane: nell'ultima arriva anche qualche persona nuova.
     vicini.forEach((p, pi) => {
-      for (let g = 1; g <= 6; g++) {
+      for (let g = 1; g <= 20; g++) {
         if ((g + pi + qi) % 3 === 0) continue;
-        eventi.push({ id: id(), attivita: ATTIVITA[(g + pi) % ATTIVITA.length].id, parco: p.id, inizio: alle(-g, 9 + pi, 0), durataMin: 30 + 15 * ((g + pi) % 3), ritmo: "tranquillo", tipo: pi === 0 ? "apripista" : "sfida", lanciataDa: APRIPISTA, partecipanti: nomi(2 + ((g * (pi + 1) + qi) % 5), g) });
+        eventi.push({ id: id(), attivita: ATTIVITA[(g + pi) % ATTIVITA.length].id, parco: p.id, inizio: alle(-g, 9 + pi, 0), durataMin: 30 + 15 * ((g + pi) % 3), ritmo: "tranquillo", tipo: pi === 0 ? "apripista" : "sfida", lanciataDa: APRIPISTA, partecipanti: [...nomi(2 + ((g * (pi + 1) + qi) % 5), g), ...(g <= 5 && (g + pi) % 2 === 0 ? [NUOVI[(g + pi + qi) % NUOVI.length]] : [])] });
       }
     });
   });

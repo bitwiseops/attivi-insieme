@@ -50,10 +50,10 @@ Motto: "Chi viene?". Challenge 1. Decisioni del team in `docs/DECISIONI-IDEA.md`
 ## Cosa fa la demo (web app, un solo dispositivo, nessun server)
 1. Profilo in 3 domande: nome facoltativo + quartiere, attività gradite, ritmo + orari. Solo preferenze.
 2. Proposte vicino a casa (lista e mappa) con "Te lo proponiamo perché".
-3. Lancia la sfida → arrivano persone simulate, minuti fatti insieme.
-4. Barra demo: punto di vista "Un vicino" (notifica + Vengo, i minuti del parco salgono) e "Apripista" (appuntamenti fissi + promemoria di chi non si vede, solo con consenso).
+3. Lancia la sfida → arrivano persone simulate sulla mappa.
+4. Barra demo: punto di vista "Un vicino" (notifica + Vengo, si cammina verso il parco) e "Apripista" (appuntamenti fissi + promemoria di chi non si vede, solo con consenso).
 5. "Porta qualcuno": link che contiene la sfida, si apre senza profilo.
-6. I minuti dei parchi: confronto tra parchi, mai tra persone.
+6. Chi viene al parco: persone, nuove e tornate per parco, mai tra persone.
 
 ## Struttura
 - `src/core/` logica pura e testata: catalogo, proposte (regole), promemoria, invito, testi.
