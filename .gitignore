@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+.env
+.env.*
+!.env.example
+# Registrazioni audio: troppo pesanti e con voci di terzi, restano in locale
+*.m4a
+*.wav
+*.mp3
+.claude/settings.local.json
