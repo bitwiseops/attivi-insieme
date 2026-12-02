@@ -56,6 +56,21 @@ Confronto tra l'idea e le regole e i criteri ufficiali (`INFO-HACKATHON.md`).
 - **Dati per il pitch già disponibili nelle slide:** circa 7 over 75 su 10 sono sedentari; 56% degli over 65 in sovrappeso o obeso; 14% degli over 65 a rischio di isolamento sociale; 93 € l'anno di spesa sociale dei Comuni per anziano.
 - **Fonti aperte da cercare:** un elenco pubblico di parchi e aree attrezzate (open data comunali) per far vedere zone reali nella demo.
 
+## Decisioni dopo il confronto sui punti sopra
+
+Prese il 2 dicembre in tarda mattinata.
+
+- **Dati sanitari:** la demo usa solo dati sintetici. Il collegamento al fascicolo sanitario elettronico è indicato come integrazione possibile nel sistema reale, non fa parte del prototipo.
+- **Ruolo del sistema:** informa più che guidare. Promuove modelli di attività e di salute certificati da professionisti; non corregge e non prescrive.
+- **Occhiali in realtà aumentata:** restano "future work". Al massimo un video generato con l'AI di un minuto, per l'effetto wow nel pitch.
+- **Smartphone:** si assume che tutti lo abbiano e lo sappiano usare, perché chi avrà più di 65 anni tra 30 anni lo usa già oggi.
+- **Effetto trascinamento:** le prove scientifiche sono raccolte in `EVIDENZE-EFFETTO-TRASCINAMENTO.md`.
+
+Due attenzioni che restano aperte:
+
+- Anche nel racconto del sistema reale conviene dire che è la persona a scegliere il proprio livello, o il suo medico a indicarlo. Un sistema che legge il fascicolo e decide l'attività adatta ricade in "non stimano il rischio individuale", e l'attinenza alle regole è il primo criterio di valutazione.
+- L'ipotesi sullo smartphone regge per il 2056, ma la giuria prova la demo oggi e valuta la facilità d'uso "anche per chi ha poca dimestichezza con il digitale". Schermate con pochi elementi, testo grande e un solo gesto per unirsi bastano a coprire il criterio. Il pitch di tre minuti deve contenere anche il video, se lo fate.
+
 ## Trascrizione
 
 **[00:00] Voce 1.** Metto il registratore qua, così possiamo parlare un attimo dell'idea. Dicevamo: per quello che riguarda l'aggregazione, pensiamo di utilizzare i parchi, comunque luoghi pubblici dove il Comune ha già fatto gli investimenti, perché il problema principale è l'accesso alle risorse e il finanziamento. Siccome i Comuni hanno già creato l'infrastruttura, questa può essere utilizzata al meglio creando un luogo di socializzazione e di aggregazione, dove le persone sanno di avere un punto di riferimento per fare attività fisica.
