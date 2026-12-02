@@ -4,7 +4,7 @@ import { finito, minutiEvento, minutiPerParco, parchiVicini, proponi, type Event
 import { codificaInvito, decodificaInvito } from "../core/invito";
 import { promemoria } from "../core/promemoria";
 import { QUARTIERI } from "../core/quartieri";
-import { DISCLAIMER, T } from "../core/testi";
+import { DISCLAIMER, DISCLAIMER_BREVE, T } from "../core/testi";
 import { APRIPISTA, PARCHI, VICINO, isoLocale, leggi, modifica, nomeMio, oggiISO, ricomincia } from "./archivio";
 import { pulsanteAscolta } from "./ascolta";
 import { bottone, el, icona } from "./dom";
@@ -18,8 +18,14 @@ export interface Vista {
 const numero = new Intl.NumberFormat("it-IT");
 const GIORNI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
 
+/** Riga discreta ma sempre visibile; si apre per il testo completo (regola dell'hackathon). */
 export function avvertenza(): HTMLElement {
-  return el("p", { class: "avvertenza", role: "note" }, icona("attenzione", 24), el("span", {}, DISCLAIMER));
+  return el(
+    "details",
+    { class: "avvertenza" },
+    el("summary", {}, icona("info", 20), el("span", {}, DISCLAIMER_BREVE)),
+    el("p", {}, DISCLAIMER),
+  );
 }
 
 function testata(indietro: string | null, conAscolta: () => HTMLElement): HTMLElement {

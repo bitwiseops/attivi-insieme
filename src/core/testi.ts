@@ -3,6 +3,9 @@
 export const DISCLAIMER =
   "Attività leggere di comunità: non sostituiscono il medico. Per ogni dubbio chiedi al tuo medico o al farmacista. Ti senti male? Fermati. Emergenza: 112.";
 
+/** Forma breve, sempre visibile: si tocca per leggere il testo completo. */
+export const DISCLAIMER_BREVE = "Non sostituisce il medico · Emergenza 112";
+
 export const T = {
   app: "Attivi Insieme",
   motto: "Chi viene?",

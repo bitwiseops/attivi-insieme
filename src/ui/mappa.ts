@@ -44,7 +44,11 @@ function segnaposto(pr: Proposta, suScelta: () => void): HTMLButtonElement {
   b.style.setProperty("--c", att.colore);
   const n = pr.evento.partecipanti.length + 1;
   b.setAttribute("aria-label", `${att.nome} a ${pr.parco.nome}, ${n} persone${pr.inCorso ? ", in corso adesso" : ""}`);
-  b.append(icona(att.icona, 26));
+  // La goccia è un elemento a sé: MapLibre usa il transform del pulsante per posizionarlo.
+  const goccia = document.createElement("span");
+  goccia.className = "pin-goccia";
+  goccia.setAttribute("aria-hidden", "true");
+  b.append(goccia, icona(att.icona, 26));
   const badge = document.createElement("span");
   badge.className = "pin-badge";
   badge.textContent = String(n);
