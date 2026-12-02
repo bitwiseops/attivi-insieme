@@ -4,9 +4,7 @@
 
 Progetto sviluppato durante il Long Life Hack (Beautiful Hack 2026), MAXXI, Roma, 2 dicembre 2026. Challenge 1, Welfare & Comunità.
 
-Oggi al parco chi ha più di 65 anni sta seduto a guardare. Attivi Insieme è un servizio pubblico che rende normale muoversi insieme nei parchi che i Comuni hanno già attrezzato: propone attività leggere vicino a casa in base alle sole preferenze dichiarate, e chiunque può lanciare una sfida dal proprio parco a cui gli altri si uniscono con un tocco. Ogni parco vede quante persone arrivano, quante sono nuove e quante tornano; volontari coetanei, gli apripista, garantiscono che ci sia sempre qualcuno a cui unirsi.
-
-> Attività leggere di comunità: non sostituiscono il medico. Per ogni dubbio chiedi al tuo medico o al farmacista. Ti senti male? Fermati. Emergenza: 112.
+Oggi al parco chi ha più di 65 anni sta seduto a guardare. Attivi Insieme è un servizio pubblico che rende normale muoversi insieme nei parchi che i Comuni hanno già attrezzato: propone attività leggere vicino a casa in base alle sole preferenze dichiarate, e chiunque può lanciare una sfida dal proprio parco a cui gli altri si uniscono con un tocco. Per ogni parco si contano le persone che arrivano, quante sono nuove e quante tornano; volontari coetanei, gli apripista, garantiscono che ci sia sempre qualcuno a cui unirsi.
 
 ## Avvio
 
@@ -20,6 +18,8 @@ npm run build   # dist/ statico, apribile da qualsiasi hosting
 ## La demo
 
 Un solo dispositivo, nessun server. Dopo il profilo, la barra in alto cambia punto di vista: **Io** (proposte, lancia la sfida), **Un vicino** (riceve la sfida e si unisce), **Apripista** (appuntamenti fissi e persone da sentire). Le persone che arrivano sono simulate.
+
+Video di 30 secondi: [`video/attivi-insieme-30s.mp4`](video/attivi-insieme-30s.mp4). Le persone del video sono inventate.
 
 ## Tecnologie
 
