@@ -103,5 +103,8 @@ function mostra(spostaFocus = true): void {
 }
 
 window.addEventListener("hashchange", () => mostra());
-suCambio(() => mostra(false));
+suCambio(() => {
+  if (corrente?.aggiorna?.()) return;
+  mostra(false);
+});
 mostra(false);

@@ -1,6 +1,6 @@
 // Viste di Attivi Insieme. Una schermata, un'azione principale.
 import { ATTIVITA, FASCE, RITMI, trovaAttivita, type Fascia, type Ritmo } from "../core/catalogo";
-import { finito, minutiEvento, minutiPerParco, parchiVicini, proponi, type Evento, type Proposta } from "../core/proposte";
+import { distanzaKm, finito, minutiAPiedi, minutiEvento, minutiPerParco, parchiVicini, proponi, type Evento, type Proposta } from "../core/proposte";
 import { codificaInvito, decodificaInvito } from "../core/invito";
 import { promemoria } from "../core/promemoria";
 import { QUARTIERI } from "../core/quartieri";
@@ -13,6 +13,8 @@ export interface Vista {
   titolo: string;
   nodo: HTMLElement;
   pulisci?: () => void;
+  /** Se presente, i cambi di dati si applicano sul posto (true) invece di ridisegnare. */
+  aggiorna?: () => boolean;
 }
 
 const numero = new Intl.NumberFormat("it-IT");
@@ -428,16 +430,57 @@ function elencoArrivati(e: Evento): HTMLElement {
     : el("ul", { class: "arrivati", role: "list" }, ...e.partecipanti.map((n) => el("li", {}, el("span", { class: "avatar", "aria-hidden": "true" }, n[0]), n)));
 }
 
+function parcoDi(e: Evento) {
+  return PARCHI.find((p) => p.id === e.parco)!;
+}
+
+/** Monta la mini mappa quando il nodo è nel documento; restituisce un riferimento pigro. */
+function montaMiniMappa(
+  contenitore: HTMLElement,
+  e: Evento,
+  casa: { lat: number; lon: number } | undefined,
+  pronta: (m: import("./mappa").MiniMappa) => void,
+): { get(): import("./mappa").MiniMappa | null; distruggi(): void } {
+  let mm: import("./mappa").MiniMappa | null = null;
+  let finita = false;
+  const att = trovaAttivita(e.attivita)!;
+  void import("./mappa").then(({ miniMappa }) => {
+    requestAnimationFrame(() => {
+      if (finita || !contenitore.isConnected) return;
+      mm = miniMappa(contenitore, parcoDi(e), att.colore, att.icona, casa);
+      pronta(mm);
+    });
+  });
+  return { get: () => mm, distruggi: () => { finita = true; mm?.distruggi(); } };
+}
+
 export function vistaSfida(id: string): Vista {
   const s = leggi();
   const e = s.eventi.find((x) => x.id === id);
   if (!e) return vistaProposte();
   const att = trovaAttivita(e.attivita)!;
   const parco = nomeParco(e.parco);
+  const visti = new Set<string>(e.partecipanti);
 
   const arrivati = el("div", { "aria-live": "polite" }, elencoArrivati(e));
-  const minuti = el("output", { class: "numero-grande", "aria-live": "polite" }, numero.format(minutiEvento(e)));
+  const minuti = el("output", { class: "numero-medio", "aria-live": "polite" }, numero.format(minutiEvento(e)));
   const stato = el("p", { class: "messaggio", role: "status" });
+  const contenitore = el("div", { class: "mappa-mini", role: "region", "aria-label": `Mappa: ${parco}, le persone che arrivano` });
+  const mappa = montaMiniMappa(contenitore, e, undefined, (mm) => e.partecipanti.forEach((n) => mm.arriva(n, { subito: true })));
+
+  const allinea = (): boolean => {
+    const agg = leggi().eventi.find((x) => x.id === id);
+    if (!agg) return false;
+    for (const n of agg.partecipanti) if (!visti.has(n)) { visti.add(n); mappa.get()?.arriva(n); }
+    arrivati.replaceChildren(elencoArrivati(agg));
+    if (minuti.textContent !== numero.format(minutiEvento(agg))) {
+      minuti.textContent = numero.format(minutiEvento(agg));
+      minuti.classList.remove("respiro");
+      void minuti.offsetWidth;
+      minuti.classList.add("respiro");
+    }
+    return true;
+  };
 
   // Demo: arrivano due vicini simulati, uno ogni pochi secondi.
   const simulati = ["Lina", "Franco"];
@@ -446,13 +489,8 @@ export function vistaSfida(id: string): Vista {
     const prossimo = simulati.find((n) => !st?.partecipanti.includes(n));
     if (!st || !prossimo || finito(st, new Date())) return clearInterval(timer);
     modifica((x) => x.eventi.find((y) => y.id === id)!.partecipanti.push(prossimo), false);
-    const agg = leggi().eventi.find((x) => x.id === id)!;
-    arrivati.replaceChildren(elencoArrivati(agg));
-    minuti.textContent = numero.format(minutiEvento(agg));
-    minuti.classList.remove("respiro");
-    void minuti.offsetWidth;
-    minuti.classList.add("respiro");
-  }, 4000);
+    allinea();
+  }, 5000);
 
   const link = `${location.origin}${location.pathname}#/invito/${codificaInvito(e)}`;
   const porta = bottone(T.sfida.porta, "condividi", async () => {
@@ -471,20 +509,23 @@ export function vistaSfida(id: string): Vista {
     "#/proposte",
     el(
       "div",
-      { class: "messaggio-sfida" },
-      el("span", { class: "proposta-icona", style: `background:${att.colore}` }, icona(att.icona, 40)),
-      el("p", {}, el("strong", {}, T.sfida.messaggio(nomeMio(), att.nome.toLowerCase(), parco)), el("br"), quando(e)),
+      { class: "card scheda-mappa", style: `--c:${att.colore}` },
+      contenitore,
+      el(
+        "div",
+        { class: "scheda-mappa-testo" },
+        el("p", { class: "riga-att" }, el("span", { class: "card-icona" }, icona(att.icona, 24)), el("span", {}, el("strong", {}, att.nome), el("br"), parco)),
+        el("p", { class: "riga-numeri" }, el("span", { class: "stato-pill live" }, el("span", { class: "punto", "aria-hidden": "true" }), quando(e)), el("span", { class: "minuti-pill" }, minuti, " min insieme")),
+      ),
     ),
-    el("div", { class: "contatore-sfida" }, minuti, el("span", {}, T.sfida.minuti)),
     el("h2", {}, T.sfida.arrivati),
     arrivati,
     el("p", { class: "nota" }, T.sfida.simulazione),
     porta,
-    el("p", { class: "nota" }, T.sfida.portaNota),
     stato,
     avvertenza(),
   );
-  return { titolo: T.sfida.partita, nodo, pulisci: () => clearInterval(timer) };
+  return { titolo: T.sfida.partita, nodo, aggiorna: allinea, pulisci: () => { clearInterval(timer); mappa.distruggi(); } };
 }
 
 /** Chi apre il link "Porta qualcuno": vede la sfida e si unisce senza registrarsi. */
@@ -540,11 +581,22 @@ export function vistaNotifica(id?: string): Vista {
   }
   const att = trovaAttivita(e.attivita)!;
   const parco = nomeParco(e.parco);
+  const p = parcoDi(e);
+  const casa = { lat: p.lat - 0.0034, lon: p.lon - 0.0042 }; // Gianni abita a pochi minuti
+  const piedi = minutiAPiedi(distanzaKm(casa, p));
   const settimana = s.eventi.filter((x) => x.parco === e.parco && Date.now() - new Date(x.inizio).getTime() < 7 * 86_400_000);
   const totale = () => settimana.reduce((t, x) => t + minutiEvento(leggi().eventi.find((y) => y.id === x.id) ?? x), 0);
   const ci = e.partecipanti.includes(VICINO);
-  const minuti = el("output", { class: "numero-grande", "aria-live": "polite" }, numero.format(totale()));
+  const minuti = el("output", { class: "numero-medio", "aria-live": "polite" }, numero.format(totale()));
   const conferma = el("p", { class: "messaggio", role: "status" }, ci ? T.sfida.ciVediamo : "");
+  const quanti = () => (leggi().eventi.find((x) => x.id === e.id) ?? e).partecipanti.filter((x) => x !== VICINO).length + 1;
+  const gia = el("span", {}, `${quanti()} ci ${quanti() === 1 ? "è" : "sono"} già`);
+  const contenitore = el("div", { class: "mappa-mini", role: "region", "aria-label": `Mappa: da casa tua a ${parco}, ${piedi} minuti a piedi` });
+  const sullaMappa = new Set<string>(e.partecipanti);
+  const mappa = montaMiniMappa(contenitore, e, casa, (mm) => {
+    for (const n of [e.lanciataDa, ...e.partecipanti.filter((x) => x !== VICINO)]) mm.arriva(n, { subito: true });
+    if (ci) mm.arriva(VICINO, { subito: true });
+  });
 
   const vengo = el("button", { class: "btn btn-primario", type: "button", hidden: ci }, icona("persone"), el("span", {}, T.proposte.vengo));
   vengo.addEventListener("click", () => {
@@ -553,6 +605,7 @@ export function vistaNotifica(id?: string): Vista {
     const dopo = totale();
     vengo.hidden = true;
     conferma.textContent = T.sfida.ciVediamo;
+    mappa.get()?.arriva(VICINO, { da: casa, durataMs: 3200 });
     const t0 = performance.now();
     const ridotto = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const passo = (t: number) => {
@@ -569,18 +622,39 @@ export function vistaNotifica(id?: string): Vista {
     null,
     el(
       "div",
-      { class: "notifica" },
+      { class: "card scheda-mappa notifica", style: `--c:${att.colore}` },
       el("p", { class: "notifica-testa" }, icona("sfida", 20), el("span", {}, T.notifica.arrivata), el("span", { class: "nota" }, T.notifica.ora)),
-      el("p", { class: "notifica-testo" }, T.sfida.messaggio(e.lanciataDa, att.nome.toLowerCase(), parco)),
-      el("p", { class: "proposta-quando" }, icona("orologio", 20), el("span", {}, quando(e))),
-      el("p", { class: "nota" }, ((n) => (n === 1 ? "1 persona c'è già." : `${n} persone ci sono già.`))(e.partecipanti.filter((x) => x !== VICINO).length + 1)),
+      el("p", { class: "notifica-testo" }, `${e.lanciataDa}: ${att.nome.toLowerCase()}. Chi viene?`),
+      contenitore,
+      el(
+        "p",
+        { class: "riga-numeri" },
+        el("span", { class: "stato-pill live" }, el("span", { class: "punto", "aria-hidden": "true" }), quando(e)),
+        el("span", { class: "minuti-pill" }, icona("cammino", 18), `${piedi} min a piedi`),
+        el("span", { class: "minuti-pill" }, icona("persone", 18), gia),
+      ),
+      el("p", { class: "nota" }, parco),
     ),
     vengo,
     conferma,
-    el("div", { class: "contatore-sfida" }, el("span", {}, T.notifica.parcoCresce(parco)), minuti, el("span", {}, T.parco.minuti("").trim())),
+    el("div", { class: "contatore-sfida compatto" }, el("span", {}, T.notifica.parcoCresce(parco)), el("span", {}, minuti, " minuti")),
     avvertenza(),
   );
-  return { titolo: `Ciao ${VICINO}`, nodo };
+  return {
+    titolo: `Ciao ${VICINO}`,
+    nodo,
+    // Altri che arrivano (simulati o dall'altro telefono): si aggiorna sul posto.
+    aggiorna: () => {
+      if (leggi().ultimaSfida !== e.id && !id && scena) return false;
+      gia.textContent = `${quanti()} ci ${quanti() === 1 ? "è" : "sono"} già`;
+      for (const n of (leggi().eventi.find((x) => x.id === e.id) ?? e).partecipanti) {
+        if (n !== VICINO && !sullaMappa.has(n)) { sullaMappa.add(n); mappa.get()?.arriva(n); }
+      }
+      if (vengo.hidden === false) minuti.textContent = numero.format(totale());
+      return true;
+    },
+    pulisci: () => mappa.distruggi(),
+  };
 }
 
 // ───────────────────────── I minuti dei parchi ─────────────────────────

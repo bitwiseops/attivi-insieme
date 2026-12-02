@@ -165,3 +165,105 @@ export function creaMappa(
     },
   };
 }
+
+// ───────────── Mini mappa per sfida e notifica ─────────────
+
+export interface MiniMappa {
+  /** Fa camminare una persona verso il parco (o la piazza lì se `subito`). */
+  arriva(nome: string, opzioni?: { da?: Luogo; subito?: boolean; durataMs?: number }): void;
+  distruggi(): void;
+}
+
+function hash(s: string): number {
+  let h = 2166136261;
+  for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return h >>> 0;
+}
+
+/** Punto a ~`metri` dal parco, in una direzione che dipende dal nome. */
+export function intorno(p: Luogo, seme: string, metri: number): Luogo {
+  const a = (hash(seme) % 360) * (Math.PI / 180);
+  return { lat: p.lat + (Math.sin(a) * metri) / 111000, lon: p.lon + (Math.cos(a) * metri) / 82000 };
+}
+
+export function miniMappa(
+  contenitore: HTMLElement,
+  parco: Luogo & { nome: string },
+  colore: string,
+  nomeIcona: string,
+  casa?: Luogo,
+): MiniMappa {
+  const scuro = matchMedia("(prefers-color-scheme: dark)").matches;
+  const m = new maplibregl.Map({
+    container: contenitore,
+    style: STILE,
+    center: [parco.lon, parco.lat],
+    zoom: 15.4,
+    pitch: 50,
+    bearing: -20,
+    interactive: false,
+    attributionControl: { compact: true },
+  });
+  let arrivati = 0;
+  const marcatori: Marker[] = [];
+
+  const pin = document.createElement("div");
+  pin.className = "pin pin-fermo pin-live";
+  pin.style.setProperty("--c", colore);
+  pin.setAttribute("role", "img");
+  pin.setAttribute("aria-label", parco.nome);
+  const goccia = document.createElement("span");
+  goccia.className = "pin-goccia";
+  pin.append(goccia, icona(nomeIcona, 24));
+  new maplibregl.Marker({ element: pin, anchor: "bottom" }).setLngLat([parco.lon, parco.lat]).addTo(m);
+
+  if (casa) {
+    const tu = document.createElement("div");
+    tu.className = "pin-casa";
+    tu.textContent = "Tu";
+    tu.setAttribute("aria-hidden", "true");
+    new maplibregl.Marker({ element: tu }).setLngLat([casa.lon, casa.lat]).addTo(m);
+  }
+
+  m.on("load", () => {
+    intonaStile(m, scuro);
+    if (!casa) return;
+    m.addSource("percorso", {
+      type: "geojson",
+      data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: [[casa.lon, casa.lat], [parco.lon, parco.lat]] } },
+    });
+    m.addLayer({ id: "percorso", type: "line", source: "percorso", paint: { "line-color": scuro ? "#f2b33d" : "#1d2522", "line-width": 4, "line-dasharray": [1, 1.5] }, layout: { "line-cap": "round" } });
+    m.fitBounds([[Math.min(casa.lon, parco.lon), Math.min(casa.lat, parco.lat)], [Math.max(casa.lon, parco.lon), Math.max(casa.lat, parco.lat)]], { padding: { top: 70, bottom: 40, left: 50, right: 50 }, pitch: 45, bearing: -20, duration: 0 });
+  });
+
+  return {
+    arriva(nome, opzioni = {}) {
+      const posto = intorno(parco, `${nome}-posto`, 18 + 6 * (arrivati++ % 4));
+      const da = opzioni.da ?? intorno(parco, nome, 380);
+      // Il transform del contenitore è di MapLibre: l'aspetto e le animazioni stanno nel figlio.
+      const el = document.createElement("div");
+      el.setAttribute("aria-hidden", "true");
+      const faccia = document.createElement("span");
+      faccia.className = "avatar avatar-mappa";
+      faccia.textContent = nome[0];
+      el.append(faccia);
+      const mk = new maplibregl.Marker({ element: el }).setLngLat([da.lon, da.lat]).addTo(m);
+      marcatori.push(mk);
+      if (opzioni.subito || lento()) return void mk.setLngLat([posto.lon, posto.lat]);
+      const t0 = performance.now();
+      const durata = opzioni.durataMs ?? 2600;
+      const passo = (t: number) => {
+        const f = Math.min(1, (t - t0) / durata);
+        const e = f < 0.5 ? 2 * f * f : 1 - (-2 * f + 2) ** 2 / 2;
+        mk.setLngLat([da.lon + (posto.lon - da.lon) * e, da.lat + (posto.lat - da.lat) * e]);
+        if (f < 1) requestAnimationFrame(passo);
+        else faccia.classList.add("arrivato");
+      };
+      requestAnimationFrame(passo);
+    },
+    distruggi() {
+      for (const mk of marcatori) mk.remove();
+      m.remove();
+    },
+  };
+}
