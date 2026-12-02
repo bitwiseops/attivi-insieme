@@ -482,10 +482,6 @@ export function vistaSfida(id: string): Vista {
     porta,
     el("p", { class: "nota" }, T.sfida.portaNota),
     stato,
-    bottone(T.sfida.vista, "persone", () => {
-      modifica((st) => (st.vista = "vicino"), false);
-      location.hash = `#/notifica/${id}`;
-    }, "primario"),
     avvertenza(),
   );
   return { titolo: T.sfida.partita, nodo, pulisci: () => clearInterval(timer) };
@@ -530,9 +526,14 @@ export function vistaInvito(codice: string): Vista {
 export function vistaNotifica(id?: string): Vista {
   const s = leggi();
   const adesso = new Date();
+  const scena = new URLSearchParams(location.search).has("scena");
   const e =
     s.eventi.find((x) => x.id === (id ?? s.ultimaSfida)) ??
-    s.eventi.find((x) => x.tipo === "sfida" && !finito(x, adesso) && new Date(x.inizio) <= adesso);
+    (scena ? undefined : s.eventi.find((x) => x.tipo === "sfida" && !finito(x, adesso) && new Date(x.inizio) <= adesso));
+  if (!e && scena) {
+    const nodo = vista(`Ciao ${VICINO}`, null, el("p", { class: "card stato-ok" }, icona("orologio", 24), el("span", {}, T.notifica.attesa)), avvertenza());
+    return { titolo: `Ciao ${VICINO}`, nodo };
+  }
   if (!e) {
     const nodo = vista(T.notifica.arrivata, null, el("p", {}, T.notifica.nessuna));
     return { titolo: T.notifica.arrivata, nodo };
@@ -572,7 +573,7 @@ export function vistaNotifica(id?: string): Vista {
       el("p", { class: "notifica-testa" }, icona("sfida", 20), el("span", {}, T.notifica.arrivata), el("span", { class: "nota" }, T.notifica.ora)),
       el("p", { class: "notifica-testo" }, T.sfida.messaggio(e.lanciataDa, att.nome.toLowerCase(), parco)),
       el("p", { class: "proposta-quando" }, icona("orologio", 20), el("span", {}, quando(e))),
-      el("p", { class: "nota" }, `${e.partecipanti.filter((n) => n !== VICINO).length + 1} persone ci sono già.`),
+      el("p", { class: "nota" }, ((n) => (n === 1 ? "1 persona c'è già." : `${n} persone ci sono già.`))(e.partecipanti.filter((x) => x !== VICINO).length + 1)),
     ),
     vengo,
     conferma,

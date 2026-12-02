@@ -80,7 +80,6 @@ export const T = {
     porta: "Porta qualcuno",
     portaNota: "Manda il link a figli, nipoti o vicini: si uniscono senza registrarsi.",
     copiato: "Link copiato. Incollalo in un messaggio.",
-    vista: "Guarda come la vede un vicino",
     invito: (nome: string) => `${nome} ti invita`,
     tuoNome: "Il tuo nome (facoltativo)",
     ciVediamo: "Ci vediamo lì!",
@@ -91,6 +90,7 @@ export const T = {
     ora: "adesso",
     parcoCresce: (parco: string) => `Con te, ${parco} sale a`,
     nessuna: "Nessuna sfida in corso. Torna alla vista principale e lanciane una.",
+    attesa: "Il telefono è in tasca. Quando qualcuno vicino lancia una sfida, arriva qui.",
   },
   parco: {
     titolo: "I minuti dei parchi",

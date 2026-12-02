@@ -59,7 +59,7 @@
         <p class="r">Sbarre, percorsi, aree attrezzate: inaugurate, fotografate, poi usate da pochi. Non servono nuove infrastrutture, serve l'abitudine di andarci insieme.</p>
         <ul class="chip-riga r">
           <li><strong>344</strong> parchi pubblici a Roma</li>
-          <li><strong>0 €</strong> di nuove opere</li>
+          <li><strong>Nessuna</strong> nuova opera: bastano i parchi che ci sono</li>
         </ul>
         <p class="fonte r">Parchi: dati aperti © contributori OpenStreetMap (ODbL).</p>
       </div>
@@ -81,7 +81,21 @@
       </div>
     </section>
 
-    <!-- 5 · La piattaforma -->
+    <!-- 5 · Dal vivo: due telefoni -->
+    <section class="slide s-duo" data-tono="chiaro" aria-label="Dal vivo: Maria e Gianni">
+      <div class="pannello">
+        <p class="kicker r">Dal vivo</p>
+        <h2 class="r">Maria lancia, <span class="evidenza">Gianni arriva.</span></h2>
+        <p class="r">Due telefoni, due persone dello stesso quartiere. Quando Maria lancia la sfida, a Gianni arriva l'invito. Quando Gianni tocca "Vengo", Maria lo vede arrivare e i minuti del parco salgono.</p>
+        <button type="button" class="ricarica r" id="ricarica-duo">↺ Ricomincia la scena</button>
+      </div>
+      <div class="coppia">
+        <figure class="telefono-box r"><figcaption>Maria</figcaption><div class="telefono"><iframe id="tel-maria" title="Telefono di Maria"></iframe></div></figure>
+        <figure class="telefono-box r"><figcaption>Gianni</figcaption><div class="telefono"><iframe id="tel-gianni" title="Telefono di Gianni"></iframe></div></figure>
+      </div>
+    </section>
+
+    <!-- 6 · La piattaforma -->
     <section class="slide s-piattaforma" data-tono="chiaro" aria-label="La piattaforma">
       <p class="kicker r">La piattaforma</p>
       <h2 class="r">Dalla panchina al gruppo, <span class="evidenza">in un tocco.</span></h2>
@@ -141,7 +155,7 @@
 
   <nav class="comandi" aria-label="Navigazione slide">
     <button type="button" id="prec" aria-label="Slide precedente">←</button>
-    <span id="contatore" aria-live="polite">1 / 7</span>
+    <span id="contatore" aria-live="polite">1 / 8</span>
     <button type="button" id="succ" aria-label="Slide successiva">→</button>
   </nav>
   <div class="progresso" aria-hidden="true"><i id="barra"></i></div>

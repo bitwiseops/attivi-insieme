@@ -1,6 +1,17 @@
 // L'anteprima dell'app vive sul server di sviluppo: aperta da file punta a localhost.
+const BASE = location.protocol === "file:" ? "http://localhost:5173/" : "/";
 const app = document.getElementById("app");
-if (app) app.src = location.protocol === "file:" ? "http://localhost:5173/" : app.dataset.src;
+if (app) app.src = BASE;
+
+// Scena a due telefoni: stesso dispositivo, si parlano tramite il salvataggio locale.
+const telMaria = document.getElementById("tel-maria");
+const telGianni = document.getElementById("tel-gianni");
+function avviaScena() {
+  telMaria.src = `${BASE}?scena&t=${Date.now()}#/prepara`;
+  telGianni.src = "about:blank";
+  setTimeout(() => (telGianni.src = `${BASE}?scena&t=${Date.now()}#/notifica`), 900);
+}
+document.getElementById("ricarica-duo")?.addEventListener("click", avviaScena);
 
 // Navigazione: frecce, spazio, clic, swipe. F = schermo intero. Hash = slide.
 const slide = [...document.querySelectorAll(".slide")];
@@ -38,6 +49,7 @@ function vai(n, dir = 1) {
   ora.classList.add("attiva");
   document.body.dataset.tono = ora.dataset.tono;
   ora.querySelectorAll("[data-conta]").forEach(conta);
+  if (ora.classList.contains("s-duo") && !telMaria.src) avviaScena();
   contatore.textContent = `${i + 1} / ${slide.length}`;
   barra.style.transform = `scaleX(${(i + 1) / slide.length})`;
   history.replaceState(null, "", `#${i + 1}`);
@@ -49,6 +61,7 @@ const indietro = () => vai(i - 1, -1);
 document.getElementById("succ").addEventListener("click", avanti);
 document.getElementById("prec").addEventListener("click", indietro);
 addEventListener("keydown", (e) => {
+  if (e.target.closest?.("button") && [" ", "Enter"].includes(e.key)) return;
   if (["ArrowRight", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); avanti(); }
   if (["ArrowLeft", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); indietro(); }
   if (e.key === "Home") vai(0, -1);

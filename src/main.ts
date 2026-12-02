@@ -4,7 +4,7 @@ import "@fontsource-variable/bricolage-grotesque";
 import "./styles/token.css";
 import "./styles/app.css";
 import { T } from "./core/testi";
-import { leggi, modifica, suCambio, type PuntoDiVista } from "./ui/archivio";
+import { leggi, preparaScena, suCambio, type PuntoDiVista } from "./ui/archivio";
 import { fermaLettura } from "./ui/ascolta";
 import { el, icona } from "./ui/dom";
 import {
@@ -23,6 +23,9 @@ import {
 } from "./ui/viste";
 
 const radice = document.getElementById("app")!;
+/** ?scena: telefono dentro la presentazione, senza barra della demo. */
+const SCENA = new URLSearchParams(location.search).has("scena");
+if (SCENA) document.body.classList.add("scena");
 let corrente: Vista | null = null;
 
 function risolvi(hash: string): Vista {
@@ -54,14 +57,20 @@ function risolvi(hash: string): Vista {
   }
 }
 
+/** Il punto di vista segue la sezione aperta: non si salva, così due telefoni non si disturbano. */
+function puntoDiVista(): PuntoDiVista {
+  const sez = location.hash.split("/")[1] ?? "";
+  return sez === "notifica" ? "vicino" : sez === "apripista" ? "apripista" : "io";
+}
+
 /** Barra della demo: passa dal punto di vista di chi lancia a chi riceve. */
 function barraDemo(): HTMLElement | null {
   const s = leggi();
-  if (!s.profilo || location.hash.startsWith("#/invito")) return null;
+  if (!s.profilo || location.hash.startsWith("#/invito") || SCENA) return null;
+  const attuale = puntoDiVista();
   const voce = (v: PuntoDiVista, testo: string, nomeIcona: string, dove: string) => {
-    const b = el("button", { type: "button", class: "demo-voce", "aria-pressed": String(s.vista === v) }, icona(nomeIcona, 20), el("span", {}, testo));
+    const b = el("button", { type: "button", class: "demo-voce", "aria-pressed": String(attuale === v) }, icona(nomeIcona, 20), el("span", {}, testo));
     b.addEventListener("click", () => {
-      modifica((st) => (st.vista = v), false);
       if (location.hash === dove) mostra();
       else location.hash = dove;
     });
@@ -78,12 +87,12 @@ function barraDemo(): HTMLElement | null {
 }
 
 function mostra(spostaFocus = true): void {
+  if (location.hash.startsWith("#/prepara")) {
+    preparaScena();
+    history.replaceState(null, "", `${location.pathname}${location.search}#/lancia`);
+  }
   fermaLettura();
   corrente?.pulisci?.();
-  // La vista corrente segue la sezione aperta.
-  const sez = location.hash.split("/")[1] ?? "";
-  const v: PuntoDiVista = sez === "notifica" ? "vicino" : sez === "apripista" ? "apripista" : "io";
-  if (leggi().vista !== v) modifica((st) => (st.vista = v), false);
   corrente = risolvi(location.hash);
   radice.replaceChildren(...[barraDemo(), corrente.nodo].filter((n): n is HTMLElement => !!n));
   document.title = corrente.titolo === T.app ? T.app : `${corrente.titolo} · ${T.app}`;

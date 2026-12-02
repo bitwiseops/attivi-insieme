@@ -161,3 +161,12 @@ figure { clip-path: inset(0 100% 0 0 round 22px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 1ms !important; transition-delay: 0ms !important; animation: none !important; }
 }
+
+/* ── Dal vivo: due telefoni ── */
+.s-duo { grid-template-columns: 0.8fr 1.2fr; }
+.coppia { display: flex; justify-content: center; gap: 3vw; }
+.telefono-box { border: 0; box-shadow: none; clip-path: none !important; overflow: visible; display: grid; justify-items: center; gap: 12px; }
+.telefono-box figcaption { font-family: var(--titoli); font-weight: 700; font-size: 1.1em; padding: 0.15em 0.8em; border: 2px solid var(--inchiostro); border-radius: 99px; background: #fff; }
+.s-duo .telefono { width: min(330px, 21vw); }
+.s-duo .telefono iframe { transform: scale(calc(min(330px, 21vw) / 410px)); }
+.ricarica { margin-top: 2vh; padding: 0.5em 1em; font: inherit; font-weight: 700; border: 2px solid var(--inchiostro); border-radius: 99px; background: var(--sole); box-shadow: 3px 3px 0 var(--inchiostro); cursor: pointer; }

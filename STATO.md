@@ -29,6 +29,7 @@ Web app per telefono, un solo dispositivo, nessun server. Dati salvati solo in `
 | Lancia la sfida | `#/lancia` | `vistaLancia` |
 | Sfida partita: arrivano Lina e Franco (simulati), minuti insieme, "Porta qualcuno" | `#/sfida/:id` | `vistaSfida` |
 | Vista del vicino (Gianni): notifica + Vengo, i minuti del parco salgono | `#/notifica` | `vistaNotifica` |
+| Scena a due telefoni (usata dalla presentazione): `?scena` toglie la barra demo, `#/prepara` imposta Maria al Flaminio | `/?scena#/prepara`, `/?scena#/notifica` | `src/main.ts`, `preparaScena` in `archivio.ts` |
 | Apripista (Rosa): persone da sentire (solo con consenso) + appuntamenti fissi | `#/apripista` | `vistaApripista` |
 | I minuti dei parchi (confronto tra parchi, mai tra persone) | `#/parco` | `vistaParco` |
 | Invito da link, senza profilo | `#/invito/:codice` | `vistaInvito`, `src/core/invito.ts` |
@@ -59,8 +60,10 @@ schermate in tema chiaro e scuro, nessun errore in console (percorso completo co
 ### Presentazione (`presentazione/`)
 HTML a slide. Si apre in due modi: dal server (`http://localhost:5173/presentazione/`)
 oppure con doppio clic su `presentazione/index.html` (serve aver fatto `npm install` per i
-caratteri). Il telefono con l'app nella slide 4 funziona solo con `npm run dev` acceso. 7 slide: copertina, problema, strutture,
-soluzione (con l'app vera in un telefono), piattaforma, futuro/Cina, chiusura.
+caratteri). Il telefono con l'app nella slide 4 funziona solo con `npm run dev` acceso. 8 slide: copertina, problema, strutture,
+soluzione (con l'app vera in un telefono), **dal vivo** (due telefoni, Maria e Gianni, che si
+aggiornano a vicenda tramite il salvataggio locale; "Ricomincia la scena" la azzera), piattaforma,
+futuro/Cina, chiusura. Nel pitch la demo si fa sulla slide 5.
 Frecce/spazio/clic/swipe, **F** = schermo intero, `#n` = slide n.
 
 **Le foto (`images/`) NON sono nel repository** (vedi sotto). Servono in locale nella
@@ -87,8 +90,8 @@ cartella `images/` alla radice con questi nomi:
    (`base: "./"` è già impostato). La fotocamera non serve, quindi basta HTTP statico.
 5. **Rilettura dei testi** di `src/core/testi.ts` da parte di chi non li ha scritti (obbligo in `AGENTS.md`).
 6. **Prove del pitch con cronometro**: 20 s problema, ~1:45 demo, 30 s video, chiusura.
-   Percorso consigliato: benvenuto → profilo veloce (Flaminio) → mappa → Lancia la sfida →
-   "Guarda come la vede un vicino" → Vengo → Apripista.
+   Percorso consigliato: slide 5 della presentazione → Maria tocca "Lancia la sfida" →
+   Gianni tocca "Vengo" → Maria lo vede arrivare. Per mappa e apripista usare l'app a schermo intero.
 7. **Idee se resta tempo**: mini-mappa nella schermata della sfida con le persone che arrivano;
    pulsante "Ascolta" anche nella presentazione.
 

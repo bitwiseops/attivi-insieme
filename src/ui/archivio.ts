@@ -130,6 +130,25 @@ export function suCambio(a: () => void): () => void {
   return () => ascoltatori.delete(a);
 }
 
+// Due telefoni (iframe) sullo stesso dispositivo: quando l'altro salva, si ricarica.
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (e) => {
+    if (e.key !== CHIAVE) return;
+    stato = carica();
+    for (const a of ascoltatori) a();
+  });
+}
+
+/** Stato di partenza della scena a due telefoni: Maria al Flaminio, nessuna sfida lanciata. */
+export function preparaScena(): void {
+  modifica((st) => {
+    st.nome = "Maria";
+    st.profilo = { quartiere: "flaminio", attivita: ["taichi", "cammino"], ritmo: "tranquillo", fasce: ["mattina"] };
+    st.eventi = st.eventi.filter((e) => !e.id.startsWith("mia-"));
+    st.ultimaSfida = null;
+  }, false);
+}
+
 export function ricomincia(): void {
   stato = statoDemo();
   try {
