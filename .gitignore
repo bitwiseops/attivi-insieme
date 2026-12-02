@@ -15,3 +15,8 @@ dist/
 # Foto escluse: watermark di un sito di foto stock / non usate
 images/pre-un-gruppo-di-vecchi-uomini-che-parlano-in-un-parco.jpg
 images/post-idea-6-china.jpg
+
+# Video: clip generate e file intermedi del montaggio restano in locale.
+# Nel repository c'è solo il video finale.
+video/build/
+video/clip/
