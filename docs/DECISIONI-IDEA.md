@@ -61,6 +61,35 @@ Il centro del racconto è il cambiamento culturale; l'app è lo strumento.
 - **Nome del progetto:** **Attivi Insieme**. Scelto dal team il 2 dicembre.
 - **Motto:** "Chi viene?"
 - **Nome del team:** già scelto dal team.
-- **Descrizione per la consegna:**
+- **Descrizione inserita sulla piattaforma Codemotion** (testo definitivo, condiviso dal team il 2 dicembre):
 
-> Attivi Insieme è un servizio pubblico che vuole cambiare un'abitudine: dal parco dove si sta seduti a guardare al parco dove ci si muove insieme. Pensato principalmente per gli over 65 ma aperto a tutti, propone attività leggere e validate da professionisti nei parchi vicino a casa, in base alle preferenze che la persona dichiara. Chiunque può lanciare una sfida dal proprio parco: gli altri la vedono, si uniscono, e i minuti fatti insieme fanno crescere il parco del quartiere. Volontari coetanei, gli apripista, garantiscono che ci sia sempre qualcuno a cui unirsi e si accorgono di chi non si vede da un po'.
+> Oggi al parco chi ha più di 65 anni sta seduto a guardare. In Italia il 40% degli over 65 vive da solo e circa 7 over 75 su 10 sono sedentari. Eppure i Comuni hanno già attrezzato parchi e aree fitness: manca l'abitudine di usarli insieme.
+>
+> Il nostro servizio pubblico cambia questa abitudine. La persona indica solo le sue preferenze (quartiere, attività, ritmo, orari) e l'app propone attività leggere nei parchi vicino a casa: cammino, ginnastica dolce, tai chi, ballo. Le attività sono validate da professionisti e ogni proposta spiega sempre il perché.
+>
+> Chiunque può lanciare una sfida dal proprio parco ("Si fa tai chi, chi viene?"): gli altri la vedono e si uniscono con un tocco. I minuti fatti insieme fanno crescere il parco del quartiere, senza classifiche personali.
+>
+> Volontari coetanei, gli apripista, garantiscono che ci sia sempre qualcuno a cui unirsi e si accorgono di chi non si vede da un po'. Con un link si uniscono anche figli, nipoti e vicini.
+>
+> È una web app accessibile: testo grande, alto contrasto, un'azione per schermata.
+
+## Cosa la descrizione promette alla giuria
+
+Ogni frase della descrizione è una cosa che la demo deve far vedere.
+
+| Promessa | Dove si vede nel prototipo |
+|---|---|
+| La persona indica solo le preferenze: quartiere, attività, ritmo, orari | Schermata del profilo |
+| Proposte di attività leggere nei parchi vicino a casa | Lista e mappa delle proposte |
+| Quattro attività nominate: cammino, ginnastica dolce, tai chi, ballo | Catalogo, con almeno queste quattro |
+| Attività validate da professionisti | Scheda dell'attività con chi l'ha validata |
+| Ogni proposta spiega il perché | Riga "te lo proponiamo perché..." su ogni proposta |
+| Lanciare una sfida dal proprio parco | Schermata "Lancia la sfida" |
+| Gli altri la vedono e si uniscono con un tocco | Cambio di punto di vista e pulsante "Vengo" |
+| I minuti insieme fanno crescere il parco, senza classifiche personali | Contatore dei minuti del parco e confronto tra parchi |
+| Apripista: sempre qualcuno a cui unirsi | Attività a orario fisso segnate come aperte da un apripista |
+| Apripista: si accorgono di chi non si vede | Schermata simulata del promemoria |
+| Con un link si uniscono figli, nipoti e vicini | Pulsante "Porta qualcuno" |
+| Testo grande, alto contrasto, un'azione per schermata | Tutta l'interfaccia |
+
+Il pulsante "Ascolta" e la voce spenta del fascicolo sanitario erano tra le decisioni ma non compaiono nella descrizione: sono facoltativi.
