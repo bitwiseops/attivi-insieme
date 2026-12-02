@@ -58,9 +58,9 @@ Il centro del racconto è il cambiamento culturale; l'app è lo strumento.
 
 ## Nome e descrizione
 
+- **Nome del progetto:** **Attivi Insieme**. Scelto dal team il 2 dicembre.
 - **Motto:** "Chi viene?"
-- **Nome del progetto:** da chiudere. Indicazione del team: unire "parco" e "panchina". Proposta: **Parchi Pieni, Panchine Vuote** (forma breve "Parchi Pieni").
 - **Nome del team:** già scelto dal team.
 - **Descrizione per la consegna:**
 
-> [Nome] è un servizio pubblico che vuole cambiare un'abitudine: dal parco dove si sta seduti a guardare al parco dove ci si muove insieme. Pensato principalmente per gli over 65 ma aperto a tutti, propone attività leggere e validate da professionisti nei parchi vicino a casa, in base alle preferenze che la persona dichiara. Chiunque può lanciare una sfida dal proprio parco: gli altri la vedono, si uniscono, e i minuti fatti insieme fanno crescere il parco del quartiere. Volontari coetanei, gli apripista, garantiscono che ci sia sempre qualcuno a cui unirsi e si accorgono di chi non si vede da un po'.
+> Attivi Insieme è un servizio pubblico che vuole cambiare un'abitudine: dal parco dove si sta seduti a guardare al parco dove ci si muove insieme. Pensato principalmente per gli over 65 ma aperto a tutti, propone attività leggere e validate da professionisti nei parchi vicino a casa, in base alle preferenze che la persona dichiara. Chiunque può lanciare una sfida dal proprio parco: gli altri la vedono, si uniscono, e i minuti fatti insieme fanno crescere il parco del quartiere. Volontari coetanei, gli apripista, garantiscono che ci sia sempre qualcuno a cui unirsi e si accorgono di chi non si vede da un po'.
