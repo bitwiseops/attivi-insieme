@@ -770,3 +770,45 @@ export function vistaCome(): Vista {
   );
   return { titolo: T.come.titolo, nodo };
 }
+
+// ───────────────────────── La città viva (per la presentazione) ─────────────────────────
+
+/** Mappa di tutta Roma con attività sintetiche: mostra il servizio "a regime". */
+export function vistaCitta(): Vista {
+  const h = (t: string) => [...t].reduce((a, c) => (Math.imul(a ^ c.charCodeAt(0), 16777619) >>> 0), 2166136261);
+  const att = PARCHI.filter((p) => h(p.id) % 5 < 3).map((p) => {
+    const a = ATTIVITA[h(p.nome) % ATTIVITA.length];
+    return { lon: p.lon, lat: p.lat, colore: a.colore, persone: 2 + (h(p.id + "n") % 11), attivita: a.id };
+  });
+  const totale = att.reduce((t, a) => t + a.persone, 0);
+  const persone = el("strong", { class: "citta-numero" }, "0");
+  const contenitore = el("div", { class: "citta-mappa", role: "img", "aria-label": `Roma: ${att.length} attività in ${att.length} parchi, ${totale} persone` });
+  const legenda = el(
+    "ul",
+    { class: "citta-legenda", "aria-hidden": "true" },
+    ...ATTIVITA.map((a) => el("li", {}, el("span", { class: "segno", style: `background:${a.colore}` }), a.nome)),
+  );
+  let mappa: { distruggi(): void } | null = null;
+  let finita = false;
+  void import("./mappa").then(({ cittaViva }) => {
+    requestAnimationFrame(() => {
+      if (finita) return;
+      mappa = cittaViva(contenitore, att, (n) => (persone.textContent = numero.format(n)));
+    });
+  });
+  const nodo = el(
+    "main",
+    { class: "vista-citta", id: "contenuto" },
+    contenitore,
+    el(
+      "div",
+      { class: "citta-pannello" },
+      el("h1", { tabindex: "-1" }, "Roma, una mattina"),
+      el("p", { class: "citta-riga" }, el("strong", { class: "citta-numero" }, numero.format(att.length)), " attività in corso nei parchi"),
+      el("p", { class: "citta-riga" }, persone, ` persone arrivate su ${numero.format(totale)}`),
+      legenda,
+      el("p", { class: "nota" }, "Simulazione con parchi reali e persone inventate."),
+    ),
+  );
+  return { titolo: "Roma, una mattina", nodo, pulisci: () => { finita = true; mappa?.distruggi(); } };
+}

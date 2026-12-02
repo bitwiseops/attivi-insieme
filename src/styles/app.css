@@ -423,3 +423,18 @@ h1 { font-weight: 700; letter-spacing: -0.03em; }
 .segno-nuove { background: var(--sole); margin-left: 0.5rem; }
 .tile-dettaglio { font-size: 1rem; font-weight: 400; }
 .raggiunta { font-weight: 700; }
+
+/* ── Città viva ── */
+body.scena { background-image: none; }
+.vista-citta { position: fixed; inset: 0; }
+.citta-mappa { position: absolute !important; inset: 0; }
+.citta-pannello {
+  position: absolute; left: 14px; bottom: 14px; max-width: 300px; padding: 0.8rem 1rem;
+  background: var(--superficie); border: var(--tratto); border-radius: var(--raggio); box-shadow: var(--ombra);
+}
+.citta-pannello h1 { font-size: 1.35rem; margin: 0 0 0.3rem; }
+.citta-riga { margin: 0; font-size: 0.95rem; }
+.citta-numero { font-family: var(--font-titoli); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.citta-legenda { list-style: none; margin: 0.5rem 0; font-size: 0.85rem !important; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.2rem 0.6rem; font-size: 0.95rem; }
+.citta-legenda li { display: flex; align-items: center; gap: 0.35rem; }
+.citta-pannello .nota { margin: 0; font-size: 0.85rem; }

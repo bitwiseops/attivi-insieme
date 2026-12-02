@@ -267,3 +267,78 @@ export function miniMappa(
     },
   };
 }
+
+// ───────────── La città viva (presentazione) ─────────────
+// Tutti i parchi di Roma: attività sintetiche e persone che camminano verso
+// di esse. Dati inventati, deterministici; solo a scopo illustrativo.
+
+export interface Attivita3D {
+  lon: number;
+  lat: number;
+  colore: string;
+  persone: number;
+}
+
+export function cittaViva(
+  contenitore: HTMLElement,
+  attivita: readonly Attivita3D[],
+  suConteggio: (persone: number) => void,
+): { distruggi(): void } {
+  const scuro = matchMedia("(prefers-color-scheme: dark)").matches;
+  const m = new maplibregl.Map({
+    container: contenitore,
+    style: STILE,
+    center: [12.49, 41.895],
+    zoom: 11.3,
+    pitch: 55,
+    bearing: -15,
+    interactive: false,
+    attributionControl: { compact: true },
+  });
+  type Pers = { da: [number, number]; a: [number, number]; t0: number; dur: number; colore: string };
+  const persone: Pers[] = [];
+  const ora = performance.now();
+  attivita.forEach((a, i) => {
+    for (let k = 0; k < a.persone; k++) {
+      const p = intorno(a, `${i}-${k}`, 500 + ((i * 7 + k * 13) % 900));
+      persone.push({ da: [p.lon, p.lat], a: [a.lon, a.lat], t0: ora + ((i * 97 + k * 431) % 9000), dur: 4000 + ((i + k * 3) % 5) * 900, colore: a.colore });
+    }
+  });
+  let frame = 0;
+  let attivo = true;
+
+  m.on("load", () => {
+    intonaStile(m, scuro);
+    m.addSource("att", {
+      type: "geojson",
+      data: { type: "FeatureCollection", features: attivita.map((a) => ({ type: "Feature", properties: { c: a.colore, n: a.persone }, geometry: { type: "Point", coordinates: [a.lon, a.lat] } })) },
+    });
+    m.addSource("pers", { type: "geojson", data: { type: "FeatureCollection", features: [] } });
+    m.addLayer({ id: "alone", type: "circle", source: "att", paint: { "circle-color": ["get", "c"], "circle-opacity": 0.22, "circle-radius": 14, "circle-blur": 0.4 } });
+    m.addLayer({ id: "pers", type: "circle", source: "pers", paint: { "circle-color": ["get", "c"], "circle-radius": 2.6, "circle-opacity": ["get", "o"], "circle-stroke-color": "#fff", "circle-stroke-width": 0.6 } });
+    m.addLayer({ id: "att", type: "circle", source: "att", paint: { "circle-color": ["get", "c"], "circle-radius": ["interpolate", ["linear"], ["get", "n"], 2, 5, 14, 10], "circle-stroke-color": scuro ? "#f6f1e7" : "#1d2522", "circle-stroke-width": 2 } });
+
+    const passo = (t: number) => {
+      if (!attivo) return;
+      const fasi = Math.sin(t / 500);
+      m.setPaintProperty("alone", "circle-radius", 16 + 6 * fasi);
+      let arrivati = 0;
+      const features = persone.map((p) => {
+        const f = Math.max(0, Math.min(1, (t - p.t0) / p.dur));
+        if (f >= 1) arrivati++;
+        const e = 1 - (1 - f) ** 2;
+        return { type: "Feature" as const, properties: { c: p.colore, o: f === 0 ? 0 : 0.95 }, geometry: { type: "Point" as const, coordinates: [p.da[0] + (p.a[0] - p.da[0]) * e, p.da[1] + (p.a[1] - p.da[1]) * e] } };
+      });
+      (m.getSource("pers") as maplibregl.GeoJSONSource).setData({ type: "FeatureCollection", features });
+      if (frame++ % 10 === 0) suConteggio(arrivati);
+      m.setBearing(-15 + ((t - ora) / 1000) * 1.2);
+      requestAnimationFrame(passo);
+    };
+    if (lento()) {
+      (m.getSource("pers") as maplibregl.GeoJSONSource).setData({ type: "FeatureCollection", features: persone.map((p) => ({ type: "Feature", properties: { c: p.colore, o: 0.95 }, geometry: { type: "Point", coordinates: p.a } })) });
+      suConteggio(persone.length);
+    } else requestAnimationFrame(passo);
+  });
+
+  return { distruggi() { attivo = false; m.remove(); } };
+}

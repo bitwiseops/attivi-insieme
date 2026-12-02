@@ -16,6 +16,15 @@ function avviaScena() {
   telGianni.src = "about:blank";
   setTimeout(() => (telGianni.src = `${BASE}?scena&t=${Date.now()}#/notifica`), 900);
 }
+const riquadro = document.getElementById("riquadro-citta");
+const espandi = document.getElementById("espandi");
+function mappaGrande(si) {
+  riquadro.classList.toggle("espansa", si);
+  espandi.setAttribute("aria-pressed", String(si));
+  espandi.textContent = si ? "✕ Chiudi" : "⤢ Espandi la mappa";
+}
+espandi?.addEventListener("click", () => mappaGrande(!riquadro.classList.contains("espansa")));
+addEventListener("keydown", (e) => { if (e.key === "Escape") mappaGrande(false); if (e.key.toLowerCase() === "m" && slide[i].contains(riquadro)) mappaGrande(!riquadro.classList.contains("espansa")); });
 document.getElementById("ricarica-duo")?.addEventListener("click", avviaScena);
 
 // Navigazione: frecce, spazio, clic, swipe. F = schermo intero. Hash = slide.
@@ -41,6 +50,7 @@ function conta(el) {
 }
 
 function vai(n, dir = 1) {
+  if (riquadro?.classList.contains("espansa")) mappaGrande(false);
   if (n < 0 || n >= slide.length || n === i && slide[i].classList.contains("attiva")) return;
   if (bloccato) return;
   bloccato = true;
@@ -55,6 +65,8 @@ function vai(n, dir = 1) {
   document.body.dataset.tono = ora.dataset.tono;
   ora.querySelectorAll("[data-conta]").forEach(conta);
   if (ora.classList.contains("s-duo") && !telMaria.src) avviaScena();
+  const citta = document.getElementById("citta");
+  if (ora.contains(citta)) citta.src = `${BASE}?scena&t=${Date.now()}#/citta`;
   contatore.textContent = `${i + 1} / ${slide.length}`;
   barra.style.transform = `scaleX(${(i + 1) / slide.length})`;
   history.replaceState(null, "", `#${i + 1}`);

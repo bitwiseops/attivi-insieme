@@ -11,6 +11,7 @@ import {
   vistaApripista,
   vistaAttivita,
   vistaBenvenuto,
+  vistaCitta,
   vistaCome,
   vistaInvito,
   vistaLancia,
@@ -50,6 +51,8 @@ function risolvi(hash: string): Vista {
       return vistaApripista();
     case "come":
       return vistaCome();
+    case "citta":
+      return vistaCitta();
     case "invito":
       return vistaInvito(a ?? "");
     default:

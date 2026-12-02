@@ -170,3 +170,16 @@ figure { clip-path: inset(0 100% 0 0 round 22px); }
 .s-duo .telefono { width: min(330px, 21vw); }
 .s-duo .telefono iframe { transform: scale(calc(min(330px, 21vw) / 410px)); }
 .ricarica { margin-top: 2vh; padding: 0.5em 1em; font: inherit; font-weight: 700; border: 2px solid var(--inchiostro); border-radius: 99px; background: var(--sole); box-shadow: 3px 3px 0 var(--inchiostro); cursor: pointer; }
+
+/* ── Piattaforma: la città viva ── */
+.s-piattaforma h2 { margin-bottom: 3vh; }
+.bento-citta { grid-template-columns: 2.3fr 1fr; grid-template-rows: repeat(4, 14.5vh); gap: 14px; }
+.bento-citta .t { padding: 0.7em 1em; }
+.bento-citta .t h3 { font-size: 1em; }
+.bento-citta .t p { font-size: 0.72em; }
+.bento-citta .t-mappa { grid-row: 1 / 5; padding: 0; clip-path: none; transition: inset 500ms var(--entra); }
+.bento-citta .t-mappa.espansa { position: fixed; inset: 3vh 3vw; z-index: 30; box-shadow: 0 0 0 100vmax rgb(18 24 22 / 0.55), 6px 6px 0 var(--inchiostro); }
+.espandi { position: absolute; right: 14px; top: 14px; z-index: 2; padding: 0.45em 0.9em; font: inherit; font-size: 0.75em; font-weight: 700; border: 2px solid var(--inchiostro); border-radius: 99px; background: var(--sole); box-shadow: 2px 2px 0 var(--inchiostro); cursor: pointer; }
+.bento-citta .t-mappa iframe { width: 100%; height: 100%; border: 0; display: block; border-radius: 20px; }
+.bento-citta .t-sole { grid-column: auto; }
+.bento-citta .t:nth-child(5) { grid-column: auto; }
