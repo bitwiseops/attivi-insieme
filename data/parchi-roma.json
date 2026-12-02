@@ -1,0 +1,2415 @@
+{
+"fonte": "© contributori OpenStreetMap, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+"estratto": "2026-12-02T11:22:04Z",
+"query": "leisure=park con nome (parco, villa, giardino, pineta), accesso pubblico, riquadro 41.78,12.38,41.98,12.62; attrezzi = area fitness OSM entro 250 m",
+"parchi": [
+{
+"id": "w22885991",
+"nome": "Parco di Traiano",
+"lat": 41.8935,
+"lon": 12.49914,
+"attrezzi": false
+},
+{
+"id": "w22943363",
+"nome": "Parco Valle dell'Aniene",
+"lat": 41.93983,
+"lon": 12.51876,
+"attrezzi": false
+},
+{
+"id": "w22989124",
+"nome": "Parco Abate Antonio Salvaggi",
+"lat": 41.95488,
+"lon": 12.52208,
+"attrezzi": false
+},
+{
+"id": "w23034600",
+"nome": "Parco Petroselli",
+"lat": 41.94034,
+"lon": 12.55581,
+"attrezzi": false
+},
+{
+"id": "w23035974",
+"nome": "Parco della Cecchina",
+"lat": 41.94827,
+"lon": 12.54261,
+"attrezzi": false
+},
+{
+"id": "w23036936",
+"nome": "Villa Mercede",
+"lat": 41.89904,
+"lon": 12.51377,
+"attrezzi": false
+},
+{
+"id": "w23353065",
+"nome": "Giardino Famiglia di Consiglio",
+"lat": 41.88025,
+"lon": 12.47521,
+"attrezzi": false
+},
+{
+"id": "w23393793",
+"nome": "Parco della Solidarietà",
+"lat": 41.85121,
+"lon": 12.48769,
+"attrezzi": false
+},
+{
+"id": "w23502330",
+"nome": "Giardino Carlo Aymonino",
+"lat": 41.89787,
+"lon": 12.50265,
+"attrezzi": false
+},
+{
+"id": "w23557031",
+"nome": "Giardino Generale Raffaele Cadorna",
+"lat": 41.87614,
+"lon": 12.48256,
+"attrezzi": false
+},
+{
+"id": "w23569939",
+"nome": "Giardino Mary ed Hasib Begum",
+"lat": 41.89202,
+"lon": 12.504,
+"attrezzi": false
+},
+{
+"id": "w23583688",
+"nome": "Villa Ada",
+"lat": 41.93201,
+"lon": 12.50181,
+"attrezzi": false
+},
+{
+"id": "w23585050",
+"nome": "Villa Albani",
+"lat": 41.91516,
+"lon": 12.50006,
+"attrezzi": false
+},
+{
+"id": "w23785293",
+"nome": "Parco Maria Rosaria Lopez",
+"lat": 41.84622,
+"lon": 12.48713,
+"attrezzi": false
+},
+{
+"id": "w23785555",
+"nome": "Giardino Piero Bruno",
+"lat": 41.85621,
+"lon": 12.47696,
+"attrezzi": false
+},
+{
+"id": "w23914784",
+"nome": "Villa Leopardi",
+"lat": 41.9263,
+"lon": 12.52185,
+"attrezzi": false
+},
+{
+"id": "w23919450",
+"nome": "Parco della fontana dell'Acqua Acetosa",
+"lat": 41.93163,
+"lon": 12.48577,
+"attrezzi": false
+},
+{
+"id": "w23921314",
+"nome": "Villa Blanc",
+"lat": 41.92324,
+"lon": 12.52216,
+"attrezzi": false
+},
+{
+"id": "w23944513",
+"nome": "Parco Virgiliano",
+"lat": 41.92555,
+"lon": 12.51087,
+"attrezzi": false
+},
+{
+"id": "w23950204",
+"nome": "Villa Glori",
+"lat": 41.93095,
+"lon": 12.48023,
+"attrezzi": false
+},
+{
+"id": "w23952685",
+"nome": "Villa Torlonia",
+"lat": 41.91379,
+"lon": 12.51209,
+"attrezzi": false
+},
+{
+"id": "w23952980",
+"nome": "Giardino Giuseppe De Meo",
+"lat": 41.91295,
+"lon": 12.51592,
+"attrezzi": false
+},
+{
+"id": "w24038757",
+"nome": "Giardino Alberto Oliva",
+"lat": 41.8526,
+"lon": 12.47845,
+"attrezzi": false
+},
+{
+"id": "w24045435",
+"nome": "Giardino Giuseppe Mazzullo",
+"lat": 41.92337,
+"lon": 12.50704,
+"attrezzi": false
+},
+{
+"id": "w24164087",
+"nome": "Villa Giorgina",
+"lat": 41.91609,
+"lon": 12.49597,
+"attrezzi": false
+},
+{
+"id": "w24189153",
+"nome": "Giardino Ettore Troilo",
+"lat": 41.90968,
+"lon": 12.47079,
+"attrezzi": false
+},
+{
+"id": "w24189189",
+"nome": "Giardino Luigi Bigiarelli",
+"lat": 41.90912,
+"lon": 12.47127,
+"attrezzi": false
+},
+{
+"id": "w24567079",
+"nome": "Giardino Maurizio Arena",
+"lat": 41.86276,
+"lon": 12.48228,
+"attrezzi": false
+},
+{
+"id": "w24570497",
+"nome": "Parco Ildefonso Schuster",
+"lat": 41.86052,
+"lon": 12.47642,
+"attrezzi": false
+},
+{
+"id": "w24576042",
+"nome": "Giardini di Viale Carlo Felice",
+"lat": 41.88687,
+"lon": 12.51204,
+"attrezzi": false
+},
+{
+"id": "w24594218",
+"nome": "Parco Marcella e Maurizio Ferrara",
+"lat": 41.86166,
+"lon": 12.48188,
+"attrezzi": false
+},
+{
+"id": "w24608063",
+"nome": "Giardino Monsignor Desiderio Nobels",
+"lat": 41.86027,
+"lon": 12.49239,
+"attrezzi": false
+},
+{
+"id": "w24874920",
+"nome": "Giardino Francesco Albani",
+"lat": 41.85137,
+"lon": 12.49142,
+"attrezzi": false
+},
+{
+"id": "w27135752",
+"nome": "Giardini Viale Pinturicchio",
+"lat": 41.92994,
+"lon": 12.46298,
+"attrezzi": false
+},
+{
+"id": "w27591680",
+"nome": "Giardini di Via Sannio",
+"lat": 41.88499,
+"lon": 12.50792,
+"attrezzi": false
+},
+{
+"id": "w27866094",
+"nome": "Parco di Villa Chigi",
+"lat": 41.93328,
+"lon": 12.51648,
+"attrezzi": false
+},
+{
+"id": "w29390825",
+"nome": "Villa Flora",
+"lat": 41.85607,
+"lon": 12.44344,
+"attrezzi": false
+},
+{
+"id": "w30311461",
+"nome": "Parco delle Valli",
+"lat": 41.93564,
+"lon": 12.52548,
+"attrezzi": false
+},
+{
+"id": "w30311878",
+"nome": "Parco Dario Rubinaccio",
+"lat": 41.92159,
+"lon": 12.52264,
+"attrezzi": false
+},
+{
+"id": "w30693053",
+"nome": "Parco della Torre",
+"lat": 41.8566,
+"lon": 12.49754,
+"attrezzi": false
+},
+{
+"id": "w31876038",
+"nome": "Parco degli Eucalipti",
+"lat": 41.83521,
+"lon": 12.47888,
+"attrezzi": false
+},
+{
+"id": "w32688489",
+"nome": "Parco Pino Lecce",
+"lat": 41.83712,
+"lon": 12.42411,
+"attrezzi": false
+},
+{
+"id": "w32725154",
+"nome": "Parco Catacombe di Generosa",
+"lat": 41.83722,
+"lon": 12.43329,
+"attrezzi": false
+},
+{
+"id": "w32725617",
+"nome": "Parco della Pace tra i Popoli",
+"lat": 41.83772,
+"lon": 12.42912,
+"attrezzi": false
+},
+{
+"id": "w32867666",
+"nome": "Parco di Forte Ardeatino",
+"lat": 41.83876,
+"lon": 12.5042,
+"attrezzi": false
+},
+{
+"id": "w33391680",
+"nome": "Parco Margherita Hack",
+"lat": 41.94248,
+"lon": 12.57518,
+"attrezzi": false
+},
+{
+"id": "w35447152",
+"nome": "Parco Madre Teresa di Calcutta",
+"lat": 41.88564,
+"lon": 12.57178,
+"attrezzi": false
+},
+{
+"id": "w35717934",
+"nome": "Parco Filippo Teoli",
+"lat": 41.87979,
+"lon": 12.55885,
+"attrezzi": false
+},
+{
+"id": "w35884332",
+"nome": "Villa Sciarra",
+"lat": 41.88372,
+"lon": 12.46384,
+"attrezzi": false
+},
+{
+"id": "w36170312",
+"nome": "Parco Eros Corizza",
+"lat": 41.815,
+"lon": 12.47228,
+"attrezzi": false
+},
+{
+"id": "w36873990",
+"nome": "Parco dei Martiri di Forte Bravetta",
+"lat": 41.86689,
+"lon": 12.42504,
+"attrezzi": false
+},
+{
+"id": "w38438950",
+"nome": "Giardino Zerai Deres",
+"lat": 41.90203,
+"lon": 12.49751,
+"attrezzi": false
+},
+{
+"id": "w38916516",
+"nome": "Giardino delle Belle Arti",
+"lat": 41.9197,
+"lon": 12.47295,
+"attrezzi": false
+},
+{
+"id": "w39041416",
+"nome": "Villa Osio",
+"lat": 41.87291,
+"lon": 12.49408,
+"attrezzi": false
+},
+{
+"id": "w44097156",
+"nome": "Parco Carlo Ciocci",
+"lat": 41.82339,
+"lon": 12.46413,
+"attrezzi": false
+},
+{
+"id": "w45096357",
+"nome": "Parco Giuseppe Valarioti",
+"lat": 41.94308,
+"lon": 12.56763,
+"attrezzi": false
+},
+{
+"id": "w45183011",
+"nome": "Parco delle Rane",
+"lat": 41.84114,
+"lon": 12.49073,
+"attrezzi": false
+},
+{
+"id": "w45394211",
+"nome": "Parco Giovanni Paolo I",
+"lat": 41.90184,
+"lon": 12.43535,
+"attrezzi": false
+},
+{
+"id": "w49902583",
+"nome": "Parco Tor di Quinto",
+"lat": 41.93781,
+"lon": 12.48157,
+"attrezzi": false
+},
+{
+"id": "w59276415",
+"nome": "Giardino Fernando Masone",
+"lat": 41.88184,
+"lon": 12.51411,
+"attrezzi": false
+},
+{
+"id": "w60266117",
+"nome": "Parco Beata Elena Aiello",
+"lat": 41.9238,
+"lon": 12.42117,
+"attrezzi": false
+},
+{
+"id": "w60417716",
+"nome": "Parco Nicholas Green",
+"lat": 41.91447,
+"lon": 12.40545,
+"attrezzi": false
+},
+{
+"id": "w87242362",
+"nome": "Parco Pier Paolo Pasolini",
+"lat": 41.89654,
+"lon": 12.5471,
+"attrezzi": false
+},
+{
+"id": "w88955042",
+"nome": "Parco di Villa Baldini",
+"lat": 41.8718,
+"lon": 12.45053,
+"attrezzi": false
+},
+{
+"id": "w97834049",
+"nome": "Giardino Willy Duarte Monteiro",
+"lat": 41.89579,
+"lon": 12.50721,
+"attrezzi": false
+},
+{
+"id": "w99684205",
+"nome": "Parco di Villa Fiorelli",
+"lat": 41.88478,
+"lon": 12.52311,
+"attrezzi": false
+},
+{
+"id": "w100096386",
+"nome": "Parco Yitzhak Rabin",
+"lat": 41.9247,
+"lon": 12.49919,
+"attrezzi": false
+},
+{
+"id": "w100667764",
+"nome": "Parco Lineare",
+"lat": 41.93606,
+"lon": 12.42405,
+"attrezzi": true
+},
+{
+"id": "w101617854",
+"nome": "Parco Dominique Green",
+"lat": 41.91906,
+"lon": 12.41747,
+"attrezzi": false
+},
+{
+"id": "w104043450",
+"nome": "Parco di Villa Bonelli",
+"lat": 41.84974,
+"lon": 12.45405,
+"attrezzi": false
+},
+{
+"id": "w106939238",
+"nome": "Parco Martin Luther King",
+"lat": 41.79525,
+"lon": 12.61202,
+"attrezzi": false
+},
+{
+"id": "w107045002",
+"nome": "Parco Lineare delle Mura",
+"lat": 41.8805,
+"lon": 12.49991,
+"attrezzi": false
+},
+{
+"id": "w107303349",
+"nome": "Giardino Martiri di Via Fani",
+"lat": 41.93437,
+"lon": 12.43971,
+"attrezzi": false
+},
+{
+"id": "w107432826",
+"nome": "Parco Adelaide Coari",
+"lat": 41.81304,
+"lon": 12.44387,
+"attrezzi": false
+},
+{
+"id": "w107432831",
+"nome": "Parco Matteo di Fazio",
+"lat": 41.80601,
+"lon": 12.43638,
+"attrezzi": false
+},
+{
+"id": "w107576494",
+"nome": "Giardino Ornella Bellucci",
+"lat": 41.94083,
+"lon": 12.42016,
+"attrezzi": false
+},
+{
+"id": "w107576495",
+"nome": "Giardino Massimo Urbani",
+"lat": 41.94132,
+"lon": 12.41975,
+"attrezzi": false
+},
+{
+"id": "w107685173",
+"nome": "Parco Anna Bracci",
+"lat": 41.91906,
+"lon": 12.41372,
+"attrezzi": false
+},
+{
+"id": "w109145168",
+"nome": "Parco Volusia",
+"lat": 41.97704,
+"lon": 12.43892,
+"attrezzi": false
+},
+{
+"id": "w113038199",
+"nome": "Parco Adriano",
+"lat": 41.90394,
+"lon": 12.46636,
+"attrezzi": false
+},
+{
+"id": "w114039424",
+"nome": "Giardino San Pio da Pietrelcina",
+"lat": 41.87797,
+"lon": 12.53336,
+"attrezzi": false
+},
+{
+"id": "w115701291",
+"nome": "Giardino Sigmund Freud",
+"lat": 41.9245,
+"lon": 12.49622,
+"attrezzi": false
+},
+{
+"id": "w115701292",
+"nome": "Giardino Edoardo Weiss",
+"lat": 41.92372,
+"lon": 12.49725,
+"attrezzi": false
+},
+{
+"id": "w120588536",
+"nome": "Parco Robert Baden-Powell",
+"lat": 41.90709,
+"lon": 12.56917,
+"attrezzi": false
+},
+{
+"id": "w120654784",
+"nome": "Giardino Francese",
+"lat": 41.90324,
+"lon": 12.44966,
+"attrezzi": false
+},
+{
+"id": "w120880022",
+"nome": "Giardino Piero Piccioni",
+"lat": 41.88419,
+"lon": 12.4819,
+"attrezzi": false
+},
+{
+"id": "w120955577",
+"nome": "Parco di San Gregorio al Celio",
+"lat": 41.88433,
+"lon": 12.49124,
+"attrezzi": true
+},
+{
+"id": "w121298425",
+"nome": "Parco del 628",
+"lat": 41.87228,
+"lon": 12.52013,
+"attrezzi": false
+},
+{
+"id": "w123155712",
+"nome": "Giardino Beato Tommaso Maria Fusco",
+"lat": 41.8699,
+"lon": 12.5253,
+"attrezzi": false
+},
+{
+"id": "w133402458",
+"nome": "Parco Vittorio ed Eugenia Bruzzi Tantucci",
+"lat": 41.86495,
+"lon": 12.44707,
+"attrezzi": false
+},
+{
+"id": "w134473629",
+"nome": "Parco di Porta Capena",
+"lat": 41.88269,
+"lon": 12.49255,
+"attrezzi": true
+},
+{
+"id": "w138342705",
+"nome": "Giardino Roberto Iavarone",
+"lat": 41.85206,
+"lon": 12.50321,
+"attrezzi": false
+},
+{
+"id": "w142679394",
+"nome": "Parco Samuel Hahnemann",
+"lat": 41.85643,
+"lon": 12.47194,
+"attrezzi": false
+},
+{
+"id": "w146743812",
+"nome": "Parco Joyce Lussu",
+"lat": 41.87746,
+"lon": 12.47983,
+"attrezzi": false
+},
+{
+"id": "w146937559",
+"nome": "Parco Piero Della Seta",
+"lat": 41.9431,
+"lon": 12.56346,
+"attrezzi": false
+},
+{
+"id": "w157686038",
+"nome": "Parco Gabriele Sandri",
+"lat": 41.9241,
+"lon": 12.44845,
+"attrezzi": false
+},
+{
+"id": "w157934890",
+"nome": "Parco di Monte Sacro",
+"lat": 41.93324,
+"lon": 12.53445,
+"attrezzi": false
+},
+{
+"id": "w157957180",
+"nome": "Parco Mario Riva",
+"lat": 41.93164,
+"lon": 12.49082,
+"attrezzi": false
+},
+{
+"id": "w157957186",
+"nome": "Giardini Pezzana",
+"lat": 41.93101,
+"lon": 12.49431,
+"attrezzi": false
+},
+{
+"id": "w157960010",
+"nome": "Pineta di Ponte Tazio",
+"lat": 41.93406,
+"lon": 12.5314,
+"attrezzi": false
+},
+{
+"id": "w157960139",
+"nome": "Parco Don Enzo Boni Baldoni",
+"lat": 41.93396,
+"lon": 12.51889,
+"attrezzi": false
+},
+{
+"id": "w162176882",
+"nome": "Parco delle Campanelle",
+"lat": 41.92663,
+"lon": 12.39933,
+"attrezzi": false
+},
+{
+"id": "w165073933",
+"nome": "Villa Carpegna",
+"lat": 41.89572,
+"lon": 12.42673,
+"attrezzi": false
+},
+{
+"id": "w165347689",
+"nome": "Parco delle Tombe di via Latina",
+"lat": 41.86176,
+"lon": 12.53572,
+"attrezzi": false
+},
+{
+"id": "w165610174",
+"nome": "Parco Antonio Sciorilli",
+"lat": 41.85783,
+"lon": 12.57595,
+"attrezzi": false
+},
+{
+"id": "w167270558",
+"nome": "Parco delle Sabine",
+"lat": 41.97174,
+"lon": 12.52703,
+"attrezzi": false
+},
+{
+"id": "w172059760",
+"nome": "Parco Caduti di Tutte le Guerre",
+"lat": 41.78491,
+"lon": 12.44034,
+"attrezzi": false
+},
+{
+"id": "w172136283",
+"nome": "Parco Eunice Kennedy Shriver",
+"lat": 41.79544,
+"lon": 12.44366,
+"attrezzi": false
+},
+{
+"id": "w178988683",
+"nome": "Parco Don Giovanni Scorza",
+"lat": 41.83211,
+"lon": 12.5553,
+"attrezzi": false
+},
+{
+"id": "w181418947",
+"nome": "Parco Yasser Arafat",
+"lat": 41.88852,
+"lon": 12.55702,
+"attrezzi": true
+},
+{
+"id": "w182282986",
+"nome": "Parco Bonafede",
+"lat": 41.87601,
+"lon": 12.58459,
+"attrezzi": true
+},
+{
+"id": "w184476508",
+"nome": "Parco Giordano Sangalli",
+"lat": 41.8755,
+"lon": 12.54256,
+"attrezzi": false
+},
+{
+"id": "w189871638",
+"nome": "Giardino Aldo Tozzetti",
+"lat": 41.9111,
+"lon": 12.56797,
+"attrezzi": false
+},
+{
+"id": "w189871640",
+"nome": "Giardino Angelo Antonio Camilli",
+"lat": 41.8807,
+"lon": 12.55442,
+"attrezzi": true
+},
+{
+"id": "w189871645",
+"nome": "Giardino Ciro Principessa",
+"lat": 41.87314,
+"lon": 12.54669,
+"attrezzi": false
+},
+{
+"id": "w189871647",
+"nome": "Giardino Fausto Catani",
+"lat": 41.84441,
+"lon": 12.4603,
+"attrezzi": false
+},
+{
+"id": "w189871649",
+"nome": "Giardino Genocidio degli Armeni",
+"lat": 41.85529,
+"lon": 12.45062,
+"attrezzi": false
+},
+{
+"id": "w190070291",
+"nome": "Parco 17 Aprile 1944",
+"lat": 41.86526,
+"lon": 12.54898,
+"attrezzi": false
+},
+{
+"id": "w190070293",
+"nome": "Parco Achille Grandi",
+"lat": 41.89579,
+"lon": 12.56344,
+"attrezzi": false
+},
+{
+"id": "w190222867",
+"nome": "Parco Alessandro Tassoni",
+"lat": 41.93925,
+"lon": 12.46143,
+"attrezzi": false
+},
+{
+"id": "w190222868",
+"nome": "Parco Angelo Musco",
+"lat": 41.9658,
+"lon": 12.5237,
+"attrezzi": false
+},
+{
+"id": "w190222869",
+"nome": "Parco Antonio De Falchi",
+"lat": 41.86175,
+"lon": 12.58618,
+"attrezzi": false
+},
+{
+"id": "w190222870",
+"nome": "Parco Atleti Azzurri d'Italia",
+"lat": 41.94502,
+"lon": 12.4589,
+"attrezzi": false
+},
+{
+"id": "w190222871",
+"nome": "Parco Bambini di Sarajevo",
+"lat": 41.79287,
+"lon": 12.44913,
+"attrezzi": false
+},
+{
+"id": "w190222873",
+"nome": "Parco Caduti per Trieste",
+"lat": 41.81763,
+"lon": 12.49087,
+"attrezzi": false
+},
+{
+"id": "w190222874",
+"nome": "Parco Carlo Marzano",
+"lat": 41.96355,
+"lon": 12.5247,
+"attrezzi": false
+},
+{
+"id": "w190239963",
+"nome": "Parco Domenico Taverna",
+"lat": 41.89882,
+"lon": 12.56154,
+"attrezzi": false
+},
+{
+"id": "w190239965",
+"nome": "Parco Egerio",
+"lat": 41.87957,
+"lon": 12.49923,
+"attrezzi": false
+},
+{
+"id": "w190239966",
+"nome": "Parco Enrico Modigliani",
+"lat": 41.89452,
+"lon": 12.44247,
+"attrezzi": false
+},
+{
+"id": "w190239969",
+"nome": "Parco Vittore Arnaldo Marchi",
+"lat": 41.94045,
+"lon": 12.55168,
+"attrezzi": false
+},
+{
+"id": "w190239970",
+"nome": "Parco Vittorio Greco",
+"lat": 41.96591,
+"lon": 12.53454,
+"attrezzi": false
+},
+{
+"id": "w190239971",
+"nome": "Parco Zietta Liù",
+"lat": 41.93126,
+"lon": 12.40117,
+"attrezzi": false
+},
+{
+"id": "w190239976",
+"nome": "Parco della Pace Erminio Papacci",
+"lat": 41.97618,
+"lon": 12.44654,
+"attrezzi": false
+},
+{
+"id": "w190239977",
+"nome": "Parco della Vittoria",
+"lat": 41.92428,
+"lon": 12.44934,
+"attrezzi": false
+},
+{
+"id": "w190239978",
+"nome": "Parco dello Stadio",
+"lat": 41.93187,
+"lon": 12.45235,
+"attrezzi": false
+},
+{
+"id": "w190239979",
+"nome": "Parco di Villa Balestra",
+"lat": 41.92121,
+"lon": 12.47384,
+"attrezzi": false
+},
+{
+"id": "w190239980",
+"nome": "Parco di Villa Grazioli",
+"lat": 41.92337,
+"lon": 12.49846,
+"attrezzi": false
+},
+{
+"id": "w190242363",
+"nome": "Parco Fabio Montagna",
+"lat": 41.90991,
+"lon": 12.60166,
+"attrezzi": true
+},
+{
+"id": "w190242364",
+"nome": "Parco Francesco Babusci",
+"lat": 41.91406,
+"lon": 12.56762,
+"attrezzi": false
+},
+{
+"id": "w190242365",
+"nome": "Parco Francesco Cozza",
+"lat": 41.83168,
+"lon": 12.49325,
+"attrezzi": false
+},
+{
+"id": "w190242366",
+"nome": "Parco Francesco Straullu e Ciriaco Di Roma",
+"lat": 41.78568,
+"lon": 12.38031,
+"attrezzi": false
+},
+{
+"id": "w190242367",
+"nome": "Parco Roberto Almagià",
+"lat": 41.88278,
+"lon": 12.53736,
+"attrezzi": false
+},
+{
+"id": "w190242368",
+"nome": "Parco Sante De Sanctis",
+"lat": 41.8975,
+"lon": 12.52063,
+"attrezzi": false
+},
+{
+"id": "w190242369",
+"nome": "Parco Stefano Di Bonaventura",
+"lat": 41.9698,
+"lon": 12.51623,
+"attrezzi": false
+},
+{
+"id": "w190267457",
+"nome": "Parco Lucio Battisti",
+"lat": 41.78626,
+"lon": 12.39685,
+"attrezzi": false
+},
+{
+"id": "w190267468",
+"nome": "Parco Mattia Preti",
+"lat": 41.82921,
+"lon": 12.48301,
+"attrezzi": false
+},
+{
+"id": "w190267469",
+"nome": "Parco Melvin Jones",
+"lat": 41.88972,
+"lon": 12.41593,
+"attrezzi": false
+},
+{
+"id": "w190267470",
+"nome": "Parco Mia Martini",
+"lat": 41.78959,
+"lon": 12.39287,
+"attrezzi": false
+},
+{
+"id": "w190267471",
+"nome": "Parco Michele Giraldi",
+"lat": 41.84846,
+"lon": 12.58868,
+"attrezzi": false
+},
+{
+"id": "w190271343",
+"nome": "Parco Livio Labor",
+"lat": 41.90947,
+"lon": 12.57071,
+"attrezzi": false
+},
+{
+"id": "w190272512",
+"nome": "Parco Gregorio Preti",
+"lat": 41.83104,
+"lon": 12.49075,
+"attrezzi": false
+},
+{
+"id": "w190274513",
+"nome": "Parco Giovanni Palatucci",
+"lat": 41.88443,
+"lon": 12.58558,
+"attrezzi": false
+},
+{
+"id": "w190668131",
+"nome": "Giardino Alberto Cianca",
+"lat": 41.85552,
+"lon": 12.57285,
+"attrezzi": false
+},
+{
+"id": "w190668132",
+"nome": "Giardino Antonio Pisino",
+"lat": 41.87228,
+"lon": 12.48243,
+"attrezzi": false
+},
+{
+"id": "w190668139",
+"nome": "Giardino Iolanda Rozzi",
+"lat": 41.87293,
+"lon": 12.54529,
+"attrezzi": false
+},
+{
+"id": "w190668141",
+"nome": "Giardino Paolina Gervasi Mantovani",
+"lat": 41.97951,
+"lon": 12.56086,
+"attrezzi": false
+},
+{
+"id": "w190994642",
+"nome": "Parco Davide Franceschetti",
+"lat": 41.88529,
+"lon": 12.59009,
+"attrezzi": false
+},
+{
+"id": "w190994645",
+"nome": "Parco Testaccio",
+"lat": 41.87588,
+"lon": 12.47516,
+"attrezzi": false
+},
+{
+"id": "w195834933",
+"nome": "Parco Sisenna",
+"lat": 41.86971,
+"lon": 12.57413,
+"attrezzi": true
+},
+{
+"id": "w196116573",
+"nome": "Parco Caio Sicinio Belluto",
+"lat": 41.93467,
+"lon": 12.53451,
+"attrezzi": false
+},
+{
+"id": "w201592884",
+"nome": "Giardini di Palazzo Barberini",
+"lat": 41.90312,
+"lon": 12.49041,
+"attrezzi": false
+},
+{
+"id": "w202580555",
+"nome": "Giardini Emiciclo di Nettuno",
+"lat": 41.9107,
+"lon": 12.47517,
+"attrezzi": false
+},
+{
+"id": "w202975632",
+"nome": "Parco di San Alessio",
+"lat": 41.88315,
+"lon": 12.47803,
+"attrezzi": false
+},
+{
+"id": "w207814818",
+"nome": "Parco Andrea Campagna",
+"lat": 41.91261,
+"lon": 12.54598,
+"attrezzi": false
+},
+{
+"id": "w217543434",
+"nome": "Giardini del Celio",
+"lat": 41.88652,
+"lon": 12.49528,
+"attrezzi": true
+},
+{
+"id": "w220574810",
+"nome": "Parco Thomas Sankara",
+"lat": 41.96027,
+"lon": 12.52599,
+"attrezzi": false
+},
+{
+"id": "w223019772",
+"nome": "Parco Feronia",
+"lat": 41.91537,
+"lon": 12.55233,
+"attrezzi": false
+},
+{
+"id": "w223176758",
+"nome": "Parco Ottoboni",
+"lat": 41.90593,
+"lon": 12.54163,
+"attrezzi": false
+},
+{
+"id": "w223179685",
+"nome": "Parco di Via Statilia",
+"lat": 41.89051,
+"lon": 12.51277,
+"attrezzi": false
+},
+{
+"id": "w225776856",
+"nome": "Parco dei Pianeti",
+"lat": 41.81637,
+"lon": 12.44517,
+"attrezzi": false
+},
+{
+"id": "w225863060",
+"nome": "Parco Ecoman",
+"lat": 41.85652,
+"lon": 12.58797,
+"attrezzi": false
+},
+{
+"id": "w250861903",
+"nome": "Parco Caduti di Marcinelle",
+"lat": 41.91198,
+"lon": 12.61359,
+"attrezzi": false
+},
+{
+"id": "w255463297",
+"nome": "Parco Ivan Sbernola",
+"lat": 41.86177,
+"lon": 12.60784,
+"attrezzi": false
+},
+{
+"id": "w279160597",
+"nome": "Giardino Vincenzo Fasolo",
+"lat": 41.94121,
+"lon": 12.53697,
+"attrezzi": false
+},
+{
+"id": "w285224121",
+"nome": "Parco Bei",
+"lat": 41.90706,
+"lon": 12.54578,
+"attrezzi": false
+},
+{
+"id": "w296768582",
+"nome": "Giardino Fernanda Gattinoni",
+"lat": 41.87534,
+"lon": 12.46743,
+"attrezzi": false
+},
+{
+"id": "w296836121",
+"nome": "Parco delle Betulle",
+"lat": 41.96696,
+"lon": 12.51178,
+"attrezzi": true
+},
+{
+"id": "w299125784",
+"nome": "Parco Kolbe",
+"lat": 41.9273,
+"lon": 12.57124,
+"attrezzi": false
+},
+{
+"id": "w302521404",
+"nome": "Villa Armonia",
+"lat": 41.91464,
+"lon": 12.51698,
+"attrezzi": false
+},
+{
+"id": "w304545204",
+"nome": "Giardino Pilade Adriano Forcella",
+"lat": 41.87613,
+"lon": 12.56458,
+"attrezzi": false
+},
+{
+"id": "w314720243",
+"nome": "Parco di Villa Berta",
+"lat": 41.87248,
+"lon": 12.54046,
+"attrezzi": false
+},
+{
+"id": "w320323915",
+"nome": "Giardino Angelo Galafati",
+"lat": 41.88818,
+"lon": 12.52898,
+"attrezzi": false
+},
+{
+"id": "w335285162",
+"nome": "Parco delle Staffette Partigiane",
+"lat": 41.87183,
+"lon": 12.61724,
+"attrezzi": false
+},
+{
+"id": "w353624785",
+"nome": "Giardino Vittime dell'Eccidio di Porzus",
+"lat": 41.87612,
+"lon": 12.48973,
+"attrezzi": false
+},
+{
+"id": "w355273383",
+"nome": "Parco di Piazzale Metronio",
+"lat": 41.88237,
+"lon": 12.49968,
+"attrezzi": false
+},
+{
+"id": "w360063314",
+"nome": "Villa Elia",
+"lat": 41.92605,
+"lon": 12.47801,
+"attrezzi": false
+},
+{
+"id": "w364590256",
+"nome": "Parco Edoardo Valentini",
+"lat": 41.85594,
+"lon": 12.48689,
+"attrezzi": false
+},
+{
+"id": "w374820244",
+"nome": "Giardino Mario Zicchieri",
+"lat": 41.88799,
+"lon": 12.5351,
+"attrezzi": false
+},
+{
+"id": "w375973943",
+"nome": "Parco dei Padri Passionisti",
+"lat": 41.88721,
+"lon": 12.49344,
+"attrezzi": true
+},
+{
+"id": "w422039815",
+"nome": "Parco delle Magnolie",
+"lat": 41.962,
+"lon": 12.51465,
+"attrezzi": false
+},
+{
+"id": "w422234012",
+"nome": "Parco via delle Cave di Pietralata",
+"lat": 41.91079,
+"lon": 12.53938,
+"attrezzi": false
+},
+{
+"id": "w437298430",
+"nome": "Parco Ex-Snia",
+"lat": 41.89529,
+"lon": 12.53977,
+"attrezzi": false
+},
+{
+"id": "w465933144",
+"nome": "Parco Umberto Lenzini",
+"lat": 41.89703,
+"lon": 12.41481,
+"attrezzi": false
+},
+{
+"id": "w471745822",
+"nome": "Giardino Amilcar Cabral",
+"lat": 41.85462,
+"lon": 12.47577,
+"attrezzi": false
+},
+{
+"id": "w478512501",
+"nome": "Villa Gianicolense",
+"lat": 41.87322,
+"lon": 12.43902,
+"attrezzi": false
+},
+{
+"id": "w495674727",
+"nome": "Parco Sofia",
+"lat": 41.82283,
+"lon": 12.45059,
+"attrezzi": false
+},
+{
+"id": "w499605154",
+"nome": "Giardino Tina Merlin",
+"lat": 41.90778,
+"lon": 12.55286,
+"attrezzi": false
+},
+{
+"id": "w502704766",
+"nome": "Parco delle Mimose",
+"lat": 41.94593,
+"lon": 12.54567,
+"attrezzi": false
+},
+{
+"id": "w528736379",
+"nome": "Parco Guido Gori ed Antonio Righi",
+"lat": 41.94663,
+"lon": 12.41975,
+"attrezzi": false
+},
+{
+"id": "w528742435",
+"nome": "Giardino Domenico Ricci",
+"lat": 41.88838,
+"lon": 12.58807,
+"attrezzi": false
+},
+{
+"id": "w531098513",
+"nome": "Giardino Caduti di Nassiryia",
+"lat": 41.95124,
+"lon": 12.5376,
+"attrezzi": false
+},
+{
+"id": "w538026730",
+"nome": "Parco Comunale",
+"lat": 41.81882,
+"lon": 12.52057,
+"attrezzi": false
+},
+{
+"id": "w542320706",
+"nome": "Parco Giuseppina Cattani",
+"lat": 41.94886,
+"lon": 12.47207,
+"attrezzi": false
+},
+{
+"id": "w542410096",
+"nome": "Parco Stardust",
+"lat": 41.81878,
+"lon": 12.44516,
+"attrezzi": false
+},
+{
+"id": "w543201757",
+"nome": "Parco Horizon",
+"lat": 41.82373,
+"lon": 12.44436,
+"attrezzi": false
+},
+{
+"id": "w544180337",
+"nome": "Parco della Serenissima",
+"lat": 41.90238,
+"lon": 12.55472,
+"attrezzi": false
+},
+{
+"id": "w545385734",
+"nome": "Parco di Vigna Rosati",
+"lat": 41.85267,
+"lon": 12.45501,
+"attrezzi": false
+},
+{
+"id": "w546324156",
+"nome": "Parco della Scienza",
+"lat": 41.86779,
+"lon": 12.47303,
+"attrezzi": false
+},
+{
+"id": "w547246860",
+"nome": "Parco del Vaso",
+"lat": 41.93253,
+"lon": 12.52885,
+"attrezzi": false
+},
+{
+"id": "w556216230",
+"nome": "Parco Anna Magnani",
+"lat": 41.91078,
+"lon": 12.56382,
+"attrezzi": false
+},
+{
+"id": "w559109699",
+"nome": "Parco Giulietto Minna",
+"lat": 41.93758,
+"lon": 12.5856,
+"attrezzi": false
+},
+{
+"id": "w559649257",
+"nome": "Parco di via Pescosolido",
+"lat": 41.91839,
+"lon": 12.56257,
+"attrezzi": false
+},
+{
+"id": "w569338744",
+"nome": "Parco delle Rupicole",
+"lat": 41.86021,
+"lon": 12.59442,
+"attrezzi": false
+},
+{
+"id": "w571085499",
+"nome": "Parco del Serpente",
+"lat": 41.95034,
+"lon": 12.60149,
+"attrezzi": false
+},
+{
+"id": "w571087550",
+"nome": "Parco del Sole",
+"lat": 41.94442,
+"lon": 12.598,
+"attrezzi": false
+},
+{
+"id": "w571448111",
+"nome": "Giardino Fabrizio Ceruso",
+"lat": 41.93941,
+"lon": 12.58534,
+"attrezzi": false
+},
+{
+"id": "w582544896",
+"nome": "Parco della Protezione Civile",
+"lat": 41.94229,
+"lon": 12.58546,
+"attrezzi": false
+},
+{
+"id": "w582544899",
+"nome": "parco della chiesa",
+"lat": 41.93525,
+"lon": 12.55027,
+"attrezzi": false
+},
+{
+"id": "w583545951",
+"nome": "Parco di Torraccia",
+"lat": 41.94944,
+"lon": 12.5835,
+"attrezzi": false
+},
+{
+"id": "w666533807",
+"nome": "Parco Morelli",
+"lat": 41.858,
+"lon": 12.44224,
+"attrezzi": false
+},
+{
+"id": "w700547769",
+"nome": "Giardino dei Giusti dell'Umanità",
+"lat": 41.88265,
+"lon": 12.43764,
+"attrezzi": false
+},
+{
+"id": "w751046001",
+"nome": "Giardino Domenico Pertica",
+"lat": 41.87747,
+"lon": 12.47496,
+"attrezzi": false
+},
+{
+"id": "w751404809",
+"nome": "Giardino Dottor Mario Boni",
+"lat": 41.93855,
+"lon": 12.58546,
+"attrezzi": false
+},
+{
+"id": "w755860522",
+"nome": "Parco Via Columella",
+"lat": 41.86849,
+"lon": 12.54896,
+"attrezzi": false
+},
+{
+"id": "w756422184",
+"nome": "Parco di Ponte Ladrone",
+"lat": 41.78245,
+"lon": 12.37946,
+"attrezzi": false
+},
+{
+"id": "w822841028",
+"nome": "Parco Antonella Renzi",
+"lat": 41.85012,
+"lon": 12.57956,
+"attrezzi": false
+},
+{
+"id": "w829967233",
+"nome": "Parco delle Energie",
+"lat": 41.89391,
+"lon": 12.53702,
+"attrezzi": false
+},
+{
+"id": "w829967593",
+"nome": "Parco Sergio De Simone",
+"lat": 41.93695,
+"lon": 12.52784,
+"attrezzi": false
+},
+{
+"id": "w871199736",
+"nome": "Parco Pertini",
+"lat": 41.92129,
+"lon": 12.54438,
+"attrezzi": false
+},
+{
+"id": "w907701336",
+"nome": "Parco Kirghizistan",
+"lat": 41.93253,
+"lon": 12.47513,
+"attrezzi": false
+},
+{
+"id": "w907702312",
+"nome": "Parco Guatemala",
+"lat": 41.93239,
+"lon": 12.47298,
+"attrezzi": true
+},
+{
+"id": "w909535240",
+"nome": "Parco Prampolini",
+"lat": 41.8981,
+"lon": 12.5687,
+"attrezzi": false
+},
+{
+"id": "w927236208",
+"nome": "Giardino Parrocchiale",
+"lat": 41.90316,
+"lon": 12.54999,
+"attrezzi": false
+},
+{
+"id": "w929942868",
+"nome": "Giardino Antonio Manganelli",
+"lat": 41.91906,
+"lon": 12.46773,
+"attrezzi": false
+},
+{
+"id": "w949054591",
+"nome": "Parco San Padre Pio",
+"lat": 41.79913,
+"lon": 12.60471,
+"attrezzi": false
+},
+{
+"id": "w972033398",
+"nome": "Parco Delle Canapiglie",
+"lat": 41.86944,
+"lon": 12.60057,
+"attrezzi": false
+},
+{
+"id": "w989384918",
+"nome": "Parco Gino Strada",
+"lat": 41.85026,
+"lon": 12.47365,
+"attrezzi": false
+},
+{
+"id": "w1021967113",
+"nome": "Parco della Cisterna Romana",
+"lat": 41.81137,
+"lon": 12.43872,
+"attrezzi": false
+},
+{
+"id": "w1084204361",
+"nome": "Parco Caduti del Corpo nazionale dei Vigili del Fuoco",
+"lat": 41.86896,
+"lon": 12.56883,
+"attrezzi": false
+},
+{
+"id": "w1119194320",
+"nome": "Giardino Renato Nicolini",
+"lat": 41.91826,
+"lon": 12.48022,
+"attrezzi": false
+},
+{
+"id": "w1120973503",
+"nome": "Parco della Pace",
+"lat": 41.79995,
+"lon": 12.60011,
+"attrezzi": false
+},
+{
+"id": "w1154449511",
+"nome": "Parco Giochi di Ottavia",
+"lat": 41.95925,
+"lon": 12.39481,
+"attrezzi": false
+},
+{
+"id": "w1190425802",
+"nome": "Giardino Lorenzo Achille Scotto",
+"lat": 41.88798,
+"lon": 12.46165,
+"attrezzi": false
+},
+{
+"id": "w1203878913",
+"nome": "Giardino Largo Messico",
+"lat": 41.92267,
+"lon": 12.49756,
+"attrezzi": false
+},
+{
+"id": "w1209451631",
+"nome": "Parco Piccolo Principe",
+"lat": 41.80609,
+"lon": 12.61433,
+"attrezzi": false
+},
+{
+"id": "w1220567921",
+"nome": "Parco dei Fauni",
+"lat": 41.85489,
+"lon": 12.58183,
+"attrezzi": false
+},
+{
+"id": "w1265012725",
+"nome": "Parco delle Tartarughe",
+"lat": 41.96779,
+"lon": 12.53201,
+"attrezzi": false
+},
+{
+"id": "w1270388394",
+"nome": "Villa Mirafiori",
+"lat": 41.91871,
+"lon": 12.51681,
+"attrezzi": false
+},
+{
+"id": "w1272520758",
+"nome": "Parco Achille Tartaro",
+"lat": 41.94503,
+"lon": 12.56426,
+"attrezzi": false
+},
+{
+"id": "w1272520769",
+"nome": "Parco Tina Lagostena Bassi",
+"lat": 41.90514,
+"lon": 12.43611,
+"attrezzi": false
+},
+{
+"id": "w1313275285",
+"nome": "Giardino Carlo Casalegno",
+"lat": 41.86192,
+"lon": 12.50058,
+"attrezzi": false
+},
+{
+"id": "w1322163106",
+"nome": "Giardino Pietro Lombardi",
+"lat": 41.91765,
+"lon": 12.45957,
+"attrezzi": false
+},
+{
+"id": "w1340037802",
+"nome": "Parco Centrale",
+"lat": 41.82175,
+"lon": 12.51084,
+"attrezzi": false
+},
+{
+"id": "w1340247038",
+"nome": "Giardino Antonio Maccanico",
+"lat": 41.88638,
+"lon": 12.48302,
+"attrezzi": false
+},
+{
+"id": "w1354411452",
+"nome": "Parco Ettore Fieramosca",
+"lat": 41.89536,
+"lon": 12.5308,
+"attrezzi": false
+},
+{
+"id": "w1362003910",
+"nome": "Parco Don Cadmo Biavati",
+"lat": 41.89076,
+"lon": 12.56965,
+"attrezzi": false
+},
+{
+"id": "w1388585436",
+"nome": "Parco Rosa Genoni",
+"lat": 41.96016,
+"lon": 12.454,
+"attrezzi": false
+},
+{
+"id": "w1388587133",
+"nome": "Parco Honduras",
+"lat": 41.935,
+"lon": 12.47305,
+"attrezzi": true
+},
+{
+"id": "w1443068304",
+"nome": "Parco della Rambla di Pietralata",
+"lat": 41.91229,
+"lon": 12.53938,
+"attrezzi": true
+},
+{
+"id": "w1454709718",
+"nome": "Giardinetto di via Vigna Filonardi",
+"lat": 41.92977,
+"lon": 12.48707,
+"attrezzi": false
+},
+{
+"id": "w1466703731",
+"nome": "Giardino Gillo Pontecorvo",
+"lat": 41.93003,
+"lon": 12.47495,
+"attrezzi": false
+},
+{
+"id": "w1466703739",
+"nome": "Giardino Claudio Abbado",
+"lat": 41.92909,
+"lon": 12.47526,
+"attrezzi": false
+},
+{
+"id": "w1470003281",
+"nome": "Parco Remo Remotti",
+"lat": 41.94948,
+"lon": 12.55011,
+"attrezzi": false
+},
+{
+"id": "w1470003282",
+"nome": "Giardino Patria, Minerva e Maria Teresa Mirabal",
+"lat": 41.83179,
+"lon": 12.51185,
+"attrezzi": false
+},
+{
+"id": "w1572261167",
+"nome": "Giardino Vittime della Miniera di Marcinelle",
+"lat": 41.91352,
+"lon": 12.47762,
+"attrezzi": false
+},
+{
+"id": "w1572261168",
+"nome": "Giardino Vittime della Miniera di Arsia",
+"lat": 41.91373,
+"lon": 12.47881,
+"attrezzi": false
+},
+{
+"id": "r941682",
+"nome": "Parco Garbatella",
+"lat": 41.85797,
+"lon": 12.49318,
+"attrezzi": false
+},
+{
+"id": "r1825719",
+"nome": "Villa Celimontana",
+"lat": 41.88449,
+"lon": 12.49459,
+"attrezzi": false
+},
+{
+"id": "r1849471",
+"nome": "Parco Giovannipoli",
+"lat": 41.86104,
+"lon": 12.48305,
+"attrezzi": false
+},
+{
+"id": "r1849855",
+"nome": "Giardino del Campidoglio",
+"lat": 41.89356,
+"lon": 12.48402,
+"attrezzi": false
+},
+{
+"id": "r1900747",
+"nome": "Parco Archeologico del Celio",
+"lat": 41.88775,
+"lon": 12.49181,
+"attrezzi": true
+},
+{
+"id": "r1929168",
+"nome": "Giardino Bobby Sands",
+"lat": 41.85515,
+"lon": 12.47579,
+"attrezzi": false
+},
+{
+"id": "r1996253",
+"nome": "Giardino Alessandro Pavia",
+"lat": 41.84499,
+"lon": 12.49119,
+"attrezzi": false
+},
+{
+"id": "r2032297",
+"nome": "Parco Giancarlo Sbragia",
+"lat": 41.84985,
+"lon": 12.48287,
+"attrezzi": false
+},
+{
+"id": "r2046160",
+"nome": "Parco Aldo Moro",
+"lat": 41.79656,
+"lon": 12.60535,
+"attrezzi": false
+},
+{
+"id": "r2054914",
+"nome": "Villa Colonna",
+"lat": 41.89799,
+"lon": 12.48556,
+"attrezzi": false
+},
+{
+"id": "r2063040",
+"nome": "Parco Tashunka Witko Cavallo Pazzo",
+"lat": 41.86528,
+"lon": 12.48895,
+"attrezzi": false
+},
+{
+"id": "r2101699",
+"nome": "Villa Lazzaroni",
+"lat": 41.8719,
+"lon": 12.52352,
+"attrezzi": false
+},
+{
+"id": "r2106261",
+"nome": "Villa Paganini",
+"lat": 41.91655,
+"lon": 12.51001,
+"attrezzi": false
+},
+{
+"id": "r2106308",
+"nome": "Parco Oreste Leonardi",
+"lat": 41.84396,
+"lon": 12.49018,
+"attrezzi": false
+},
+{
+"id": "r2112288",
+"nome": "Parco Scott",
+"lat": 41.86471,
+"lon": 12.50198,
+"attrezzi": false
+},
+{
+"id": "r2235011",
+"nome": "Giardino del Teatro",
+"lat": 41.87175,
+"lon": 12.52384,
+"attrezzi": false
+},
+{
+"id": "r2426556",
+"nome": "Parco Centrale del Lago",
+"lat": 41.82861,
+"lon": 12.46642,
+"attrezzi": true
+},
+{
+"id": "r2426560",
+"nome": "Giardino Raffaele De Vico",
+"lat": 41.82878,
+"lon": 12.46829,
+"attrezzi": false
+},
+{
+"id": "r2433846",
+"nome": "Parco del Ninfeo",
+"lat": 41.83853,
+"lon": 12.46842,
+"attrezzi": false
+},
+{
+"id": "r2433847",
+"nome": "Parco del Turismo",
+"lat": 41.83904,
+"lon": 12.46666,
+"attrezzi": false
+},
+{
+"id": "r2567985",
+"nome": "Parco dei Fumetti",
+"lat": 41.79921,
+"lon": 12.42724,
+"attrezzi": false
+},
+{
+"id": "r2917932",
+"nome": "Parco Don Giacomo Alberione",
+"lat": 41.85565,
+"lon": 12.48205,
+"attrezzi": false
+},
+{
+"id": "r2985896",
+"nome": "Villa Borghese",
+"lat": 41.91289,
+"lon": 12.48466,
+"attrezzi": false
+},
+{
+"id": "r2985897",
+"nome": "Villa Doria Pamphilj",
+"lat": 41.8853,
+"lon": 12.44379,
+"attrezzi": true
+},
+{
+"id": "r2985898",
+"nome": "Villa Mazzanti",
+"lat": 41.92262,
+"lon": 12.45432,
+"attrezzi": false
+},
+{
+"id": "r2990870",
+"nome": "Parco della Caffarella",
+"lat": 41.86273,
+"lon": 12.51785,
+"attrezzi": false
+},
+{
+"id": "r3146649",
+"nome": "Parco di San Sebastiano",
+"lat": 41.8777,
+"lon": 12.49759,
+"attrezzi": false
+},
+{
+"id": "r3183446",
+"nome": "Parco di Monte Ciocci",
+"lat": 41.90704,
+"lon": 12.44079,
+"attrezzi": false
+},
+{
+"id": "r3890621",
+"nome": "Parco Stefano e Virgilio Mattei",
+"lat": 41.90644,
+"lon": 12.41165,
+"attrezzi": false
+},
+{
+"id": "r5267785",
+"nome": "Parco Falcone e Borsellino",
+"lat": 41.8482,
+"lon": 12.4834,
+"attrezzi": false
+},
+{
+"id": "r5520468",
+"nome": "Parco Donatella Colasanti",
+"lat": 41.85564,
+"lon": 12.4836,
+"attrezzi": false
+},
+{
+"id": "r5969408",
+"nome": "Parco Regionale Urbano di Aguzzano / pertinenza dei Casalei ALBA 3",
+"lat": 41.93342,
+"lon": 12.55999,
+"attrezzi": false
+},
+{
+"id": "r7204414",
+"nome": "Parco dei Caduti del Mare",
+"lat": 41.8653,
+"lon": 12.48381,
+"attrezzi": false
+},
+{
+"id": "r7255967",
+"nome": "Giardini Nuccitelli - Persiani",
+"lat": 41.88876,
+"lon": 12.53178,
+"attrezzi": false
+},
+{
+"id": "r7937750",
+"nome": "Giardino Alessandro Malaspina",
+"lat": 41.86996,
+"lon": 12.49258,
+"attrezzi": false
+},
+{
+"id": "r8302766",
+"nome": "Parco del Torrione",
+"lat": 41.8922,
+"lon": 12.52918,
+"attrezzi": false
+},
+{
+"id": "r9088912",
+"nome": "Parco Enrico Maria Salerno",
+"lat": 41.84857,
+"lon": 12.4811,
+"attrezzi": false
+},
+{
+"id": "r9733772",
+"nome": "Parco Age & Scarpelli",
+"lat": 41.94989,
+"lon": 12.55422,
+"attrezzi": false
+},
+{
+"id": "r10646138",
+"nome": "Parco del Colle Oppio",
+"lat": 41.89185,
+"lon": 12.49595,
+"attrezzi": true
+},
+{
+"id": "r11241646",
+"nome": "Parco di Grotta Perfetta",
+"lat": 41.84291,
+"lon": 12.49849,
+"attrezzi": false
+},
+{
+"id": "r11558912",
+"nome": "Parco degli Acquedotti",
+"lat": 41.84493,
+"lon": 12.56282,
+"attrezzi": false
+},
+{
+"id": "r11560515",
+"nome": "Parco Torre del Fiscale",
+"lat": 41.85952,
+"lon": 12.54462,
+"attrezzi": false
+},
+{
+"id": "r11728594",
+"nome": "Parco Alessandro Conti",
+"lat": 41.86763,
+"lon": 12.6201,
+"attrezzi": false
+},
+{
+"id": "r12273729",
+"nome": "Giardino Vincenzo Parisi",
+"lat": 41.9136,
+"lon": 12.52083,
+"attrezzi": false
+},
+{
+"id": "r12348354",
+"nome": "Parco Leopoldo Tossini",
+"lat": 41.93261,
+"lon": 12.46896,
+"attrezzi": true
+},
+{
+"id": "r12381320",
+"nome": "Villa De Sanctis",
+"lat": 41.87964,
+"lon": 12.55102,
+"attrezzi": true
+},
+{
+"id": "r12439965",
+"nome": "Parco Rugantino",
+"lat": 41.86326,
+"lon": 12.58081,
+"attrezzi": false
+},
+{
+"id": "r12458887",
+"nome": "Parco della Resistenza dell'Otto Settembre",
+"lat": 41.87869,
+"lon": 12.48122,
+"attrezzi": false
+},
+{
+"id": "r12564212",
+"nome": "Parco di Viale Londra",
+"lat": 41.84407,
+"lon": 12.50998,
+"attrezzi": false
+},
+{
+"id": "r12631615",
+"nome": "Parco di Piazza Raimondi",
+"lat": 41.85857,
+"lon": 12.60166,
+"attrezzi": false
+},
+{
+"id": "r13303722",
+"nome": "Parco Paolo Renzi",
+"lat": 41.87846,
+"lon": 12.56512,
+"attrezzi": false
+},
+{
+"id": "r13394472",
+"nome": "Giardino Clelia Aldrovandi Gatti",
+"lat": 41.888,
+"lon": 12.51481,
+"attrezzi": false
+},
+{
+"id": "r13495339",
+"nome": "Giardini Nicola Calipari",
+"lat": 41.89458,
+"lon": 12.50433,
+"attrezzi": false
+},
+{
+"id": "r13502366",
+"nome": "Parco degli Scipioni",
+"lat": 41.87613,
+"lon": 12.50119,
+"attrezzi": false
+},
+{
+"id": "r13512607",
+"nome": "Villa Lais",
+"lat": 41.87625,
+"lon": 12.53188,
+"attrezzi": false
+},
+{
+"id": "r13694684",
+"nome": "Giardino Laura Maria Caterina Bassi",
+"lat": 41.86636,
+"lon": 12.47169,
+"attrezzi": false
+},
+{
+"id": "r14025352",
+"nome": "Parco dei Daini",
+"lat": 41.9154,
+"lon": 12.49161,
+"attrezzi": false
+},
+{
+"id": "r14026945",
+"nome": "Giardino di Villa Medici",
+"lat": 41.90827,
+"lon": 12.48303,
+"attrezzi": false
+},
+{
+"id": "r14261450",
+"nome": "Giardino Vittime di Via di Vigna Jacobini",
+"lat": 41.85959,
+"lon": 12.4572,
+"attrezzi": false
+},
+{
+"id": "r14272127",
+"nome": "Parco del Castellaccio",
+"lat": 41.81239,
+"lon": 12.45617,
+"attrezzi": false
+},
+{
+"id": "r15317797",
+"nome": "Giardino di Viale Tiziano",
+"lat": 41.92243,
+"lon": 12.47181,
+"attrezzi": false
+},
+{
+"id": "r15794381",
+"nome": "Giardino Omero Ranelletti",
+"lat": 41.85292,
+"lon": 12.47344,
+"attrezzi": false
+},
+{
+"id": "r15909047",
+"nome": "Parco Tevere Magliana",
+"lat": 41.84317,
+"lon": 12.46102,
+"attrezzi": false
+},
+{
+"id": "r16105540",
+"nome": "Parco Costa Rica",
+"lat": 41.93171,
+"lon": 12.47366,
+"attrezzi": false
+},
+{
+"id": "r16323096",
+"nome": "Parco della Folgarella",
+"lat": 41.80772,
+"lon": 12.5939,
+"attrezzi": false
+},
+{
+"id": "r16892382",
+"nome": "Parco Campagna",
+"lat": 41.78471,
+"lon": 12.44579,
+"attrezzi": false
+},
+{
+"id": "r16901403",
+"nome": "Parco Caduti delle Forze dell’Ordine",
+"lat": 41.79098,
+"lon": 12.44611,
+"attrezzi": true
+},
+{
+"id": "r16991270",
+"nome": "Parco La Porta di Zagor e La Porta di Martin Mystère",
+"lat": 41.79819,
+"lon": 12.43297,
+"attrezzi": false
+},
+{
+"id": "r17017771",
+"nome": "Parco La Porta di Valentina",
+"lat": 41.80198,
+"lon": 12.43713,
+"attrezzi": false
+},
+{
+"id": "r17020952",
+"nome": "Parco Consorzio Torrino Mezzocammino",
+"lat": 41.79771,
+"lon": 12.43711,
+"attrezzi": false
+},
+{
+"id": "r17469337",
+"nome": "Parco Kosovo",
+"lat": 41.93224,
+"lon": 12.47146,
+"attrezzi": true
+},
+{
+"id": "r17469369",
+"nome": "Parco Vittorio Formentano",
+"lat": 41.94347,
+"lon": 12.56617,
+"attrezzi": false
+},
+{
+"id": "r17791982",
+"nome": "Parco Castellano & Pipolo",
+"lat": 41.9486,
+"lon": 12.55242,
+"attrezzi": false
+},
+{
+"id": "r18032446",
+"nome": "Parco di Centocelle",
+"lat": 41.86871,
+"lon": 12.56235,
+"attrezzi": false
+},
+{
+"id": "r18212928",
+"nome": "Villa Gordiani",
+"lat": 41.89392,
+"lon": 12.55347,
+"attrezzi": true
+},
+{
+"id": "r18663429",
+"nome": "Parco Talenti",
+"lat": 41.95441,
+"lon": 12.55631,
+"attrezzi": false
+},
+{
+"id": "r20711017",
+"nome": "Villa dei Quintili",
+"lat": 41.82995,
+"lon": 12.55034,
+"attrezzi": false
+},
+{
+"id": "r20953494",
+"nome": "Parco Marconi",
+"lat": 41.86185,
+"lon": 12.47347,
+"attrezzi": false
+}
+]
+}

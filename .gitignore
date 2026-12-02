@@ -8,3 +8,9 @@ node_modules/
 *.wav
 *.mp3
 .claude/settings.local.json
+
+# Build
+dist/
+
+# Foto della presentazione: diritti e marchi da verificare, restano in locale
+images/
