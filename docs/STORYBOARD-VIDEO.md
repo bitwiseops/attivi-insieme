@@ -1,90 +1,79 @@
-# Storyboard del video (30 secondi)
+# Storyboard del video (30 secondi): giro dell'app
 
-Video generato con l'AI per il pitch di Attivi Insieme. Mostra come la soluzione crea aggregazione ed entusiasmo, con gli occhiali in realtà aumentata come visione futura. Preparato il 2 dicembre 2026.
+Video per il pitch di Attivi Insieme. Mostra un giro dell'app, in modo realistico. Versione del 2 dicembre 2026, che sostituisce la precedente con gli occhiali in realtà aumentata, abbandonata dal team.
 
-## Idea in una riga
+## Scelta di fondo: lo schermo è vero, non generato
 
-Una persona si alza dalla panchina, e tutto il parco la segue.
+Un giro dell'app credibile si ottiene registrando lo schermo del prototipo reale. I generatori di video non sanno disegnare un'interfaccia: le scritte escono storpiate, i pulsanti cambiano forma da un fotogramma all'altro, e il risultato è proprio l'effetto ridicolo da evitare.
+
+Quindi:
+
+- **Le schermate** sono una registrazione del prototipo, fatta sul telefono o nel browser in formato telefono.
+- **L'AI serve, al massimo, per due brevi riprese di contorno** con persone vere in un parco, senza schermi leggibili. Sono facoltative: il video regge anche senza.
+
+Conseguenza pratica: il video si può fare solo dopo che il prototipo esiste, e mostra esattamente ciò che la giuria vedrà nella demo.
 
 ## Scene e tempi
 
-| # | Tempo | Cosa si vede | Camera | Suono | Cosa comunica |
-|---|---|---|---|---|---|
-| 1 | 0-4 s | Una fila di persone tra i 65 e i 75 anni sedute sulle panchine di un parco romano, ferme, a guardare. Colori spenti. | Lento avvicinamento | Solo uccelli, quasi silenzio | Il problema: oggi al parco si sta seduti |
-| 2 | 4-8 s | Una donna sui 70 anni, capelli argento e sciarpa rossa, si alza e indossa occhiali leggeri. Sul prato compare un istruttore fatto di luce dorata. Lei inizia il tai chi, sorridendo. | Mezzo busto, poi si allarga | Entra una chitarra acustica | Qualcuno rompe il ghiaccio |
-| 3 | 8-13 s | Un'onda di luce dorata si allarga da lei nel parco. Sulle panchine gli occhiali degli altri si illuminano; un uomo alza lo sguardo, sorride, si alza. | Primi piani rapidi di persone che si alzano | La musica cresce | "Chi viene?": l'invito arriva agli altri |
-| 4 | 13-20 s | Dieci persone si muovono insieme seguendo l'istruttore di luce. I colori diventano caldi e vivi. Arrivano di corsa un nipote e una vicina più giovane e si uniscono. Risate. | Carrello laterale lungo il gruppo | Musica piena, risate | Aggregazione ed entusiasmo, tra generazioni |
-| 5 | 20-26 s | La camera sale: in tutto il parco si accendono altri gruppi, come costellazioni. Chi cammina, chi balla. Le panchine sono vuote. | Salita aerea | Culmine della musica | L'effetto si diffonde: parchi pieni |
-| 6 | 26-30 s | Una panchina vuota in primo piano, dietro la folla in movimento nella luce dorata. Dissolvenza lenta. | Inquadratura bassa, ferma | La musica si chiude | Il cambiamento di abitudine |
+| # | Tempo | Cosa si vede | Testo in sovrimpressione | Fonte |
+|---|---|---|---|---|
+| 1 | 0-3 s | Persone sopra i 65 anni sedute sulle panchine di un parco romano. Una donna guarda il telefono. | "Oggi al parco si sta seduti a guardare." | Ripresa di contorno (AI o foto vera) |
+| 2 | 3-8 s | Schermata del profilo: tre scelte rapide, quartiere, attività, ritmo. Un dito tocca "Cammino" e "Tranquillo". | "Dici solo cosa ti piace." | Registrazione dello schermo |
+| 3 | 8-14 s | Schermata "Vicino a te": mappa con i parchi e due proposte, ognuna con la riga del perché. | "Ti propone un'attività vicino a casa, e ti spiega perché." | Registrazione dello schermo |
+| 4 | 14-19 s | Schermata "Lancia la sfida": parco, attività, minuti, pulsante "Chi viene?". Tocco sul pulsante. | "Lanci una sfida dal tuo parco." | Registrazione dello schermo |
+| 5 | 19-25 s | Un'altra persona riceve "Franco fa tai chi a Villa Ada. Chi viene?" e tocca "Vengo". I partecipanti aumentano, i minuti del parco salgono. | "Gli altri la vedono e si uniscono con un tocco." | Registrazione dello schermo |
+| 6 | 25-30 s | Un piccolo gruppo cammina insieme in un parco. Poi il cartello finale. | "Attivi Insieme. Chi viene?" | Ripresa di contorno, poi cartello |
 
-**Cartello finale:** "Attivi Insieme. Chi viene?" va aggiunto dopo, in montaggio, sugli ultimi due secondi. Non va chiesto al generatore, perché le scritte in italiano escono spesso storpiate.
+Le sei frasi in sovrimpressione, lette di seguito, sono la descrizione del progetto in trenta secondi.
 
-## Scelte fatte per restare nelle regole
+## Indicazioni per farlo sembrare vero
 
-- **Niente numeri né dati di salute negli occhiali.** La realtà aumentata mostra solo l'istruttore di luce e le scie luminose. Battito, calorie o parametri farebbero pensare a un sistema che interpreta dati clinici.
-- **Niente marchi, loghi o nomi** su occhiali, vestiti e telefoni.
-- **Niente parlato.** Solo musica, uccelli e risate: evita labiale e pronuncia sbagliati e rende il video comprensibile con l'audio basso della sala.
-- **Persone verosimili,** over 65 autonomi e non atleti: è il pubblico dichiarato.
+- **Ritmo calmo:** un solo gesto per scena, senza scorrimenti veloci. Chi guarda deve poter leggere ogni schermata.
+- **Niente effetti:** nessuna cornice tridimensionale del telefono che ruota, nessuno zoom brusco. Stacchi netti o dissolvenze brevi.
+- **Schermo intero o telefono fermo:** la registrazione al centro su fondo neutro, oppure a tutto schermo.
+- **Dati plausibili:** nomi comuni, parchi reali di Roma, distanze e minuti verosimili.
+- **Audio:** musica strumentale leggera, a volume basso, senza voce. Nel pitch parlate voi sopra il video.
+- **Niente marchi:** né nella barra del telefono, né nelle riprese.
 
-## Come si inserisce nel pitch
+## Riprese di contorno (facoltative)
 
-Il pitch dura tre minuti e la giuria vuole vedere l'applicazione che funziona. Con trenta secondi di video restano due minuti e mezzo per problema, demo e prove. Posizioni possibili:
+Servono solo per le scene 1 e 6, tre secondi ciascuna. Tre modi, dal più sicuro:
 
-- **In apertura,** al posto dei venti secondi di problema: il video fa già vedere il problema e la soluzione, poi si passa alla demo.
-- **In chiusura,** come "tra trent'anni".
+1. **Nessuna ripresa:** la scena 1 diventa un cartello con la frase su fondo pieno, la scena 6 il solo cartello finale. Il video diventa un puro giro dell'app.
+2. **Una foto vera** scattata da voi, senza volti riconoscibili, con un lento movimento in montaggio.
+3. **Un clip generato** su Dreamina, in stile documentaristico: persone comuni, luce naturale, nessuno schermo leggibile, nessun effetto luminoso.
 
-Va detto a voce che gli occhiali sono una visione futura e che il prototipo di oggi è la web app.
-
-## Strumento e impostazioni
-
-Dreamina, sezione Video IA, verificato il 2 dicembre 2026.
-
-| Voce | Scelta | Note |
-|---|---|---|
-| Modello | Seedance 2.5 Flash | Fino a 30 secondi in una sola generazione |
-| Modalità | Riferimento universale | Solo testo, nessuna immagine di partenza |
-| Formato | 16:9, 720p | Adatto allo schermo della sala |
-| Durata | 30 s | |
-| Costo | 450 crediti a tentativo | Saldo dell'account: circa 1.600, quindi tre tentativi |
-
-Costi degli altri modelli, per confronto:
-
-| Modello | Costo | Quando usarlo |
-|---|---|---|
-| Seedance 2.5 Draft, 480p | 60 crediti per 5 s | Per provare un'inquadratura prima di spendere |
-| Seedance 2.5 Flash, 720p | 75 crediti per 5 s, 450 per 30 s | Scelta attuale |
-| Seedance 2.5, 720p | 155 crediti per 5 s | Qualità più alta, costo doppio |
-| Seedance 2.5 in modalità "Video lungo", 720p | 1.170 crediti per 30 s | Scartato: troppo caro |
-| Seedance 2.0 Mini, 720p | 55 crediti per 5 s | Il più economico; un utilizzo gratuito disponibile |
-
-## Prompt inserito nello strumento
+Prompt per l'opzione 3, due riprese da 4 secondi in un'unica generazione da 8:
 
 ```
-Cinematic 30-second film, six shots, warm realistic style, a city park in Rome
-with umbrella pines, golden morning light. No on-screen text, no logos, no brand
-names, no dialogue; uplifting acoustic music that builds, birdsong, laughter.
-Shot 1 (0-4s): slow push-in on a row of people in their late sixties and
-seventies sitting still on park benches, watching, muted colours.
-Shot 2 (4-8s): a woman of about 70 with silver hair and a red scarf stands up,
-puts on thin lightweight augmented-reality glasses; a friendly instructor made
-of soft golden light appears on the lawn and she begins slow tai chi, smiling.
-Shot 3 (8-13s): a ripple of golden light spreads from her across the park; on
-the benches other people's glasses glow softly, a man looks up, smiles and
-stands; quick close-ups of people getting up.
-Shot 4 (13-20s): a group of ten older adults moves in sync with the light
-instructor, colours turn warm and vivid, a grandchild and a younger neighbour
-run in and join, everyone laughing.
-Shot 5 (20-26s): the camera rises into an aerial view, more groups light up
-across the park like constellations, some walking, some dancing, the benches
-now empty.
-Shot 6 (26-30s): low shot of one empty bench in the foreground, the joyful
-crowd moving behind it in golden light, slow fade.
-The augmented-reality overlays show only the light instructor and gentle
-glowing trails, no numbers, no health data.
+Realistic documentary footage, natural light, handheld camera, a city park in
+Rome with umbrella pines on an ordinary morning. No on-screen text, no logos,
+no brand names, no dialogue, no visual effects, ambient park sound only.
+Shot 1 (0-4s): ordinary people in their late sixties and seventies sit on park
+benches; a woman with grey hair glances at the phone in her hand, smiles
+slightly and stands up. The phone screen is never visible.
+Shot 2 (4-8s): a small group of five older adults walks together at a relaxed
+pace along a park path, chatting and smiling, everyday clothes, one of them
+holds a phone at their side. Medium shot from the front, no close-ups of faces
+or hands.
 ```
 
-## Se il primo risultato non convince
+Costo su Dreamina con Seedance 2.0 Mini a 720p: 88 crediti per 8 secondi. L'utilizzo gratuito è già stato speso per la prova con gli occhiali.
 
-- **Le scene non rispettano i tempi o si confondono:** generare tre clip da 10 secondi (scene 1-2, 3-4, 5-6) e unirle in montaggio. Stesso costo totale, più controllo.
-- **Volti o mani deformati nei primi piani:** togliere "quick close-ups" dalla scena 3 e tenere campi medi.
-- **Per provare senza spendere molto:** una clip da 5 secondi della sola scena 2 con il modello Draft, 60 crediti.
+## Come si produce
+
+1. Prototipo funzionante con dati di demo fissi, così ogni registrazione è identica.
+2. Registrazione dello schermo delle quattro schermate, in formato telefono, seguendo i tempi della tabella.
+3. Montaggio: taglio ai tempi indicati, testi in sovrimpressione, cartello finale, musica.
+4. Esportazione in 16:9 a 1080p, con il telefono al centro.
+
+I passi 2, 3 e 4 si possono automatizzare: registrazione guidata dello schermo e montaggio con ffmpeg, senza programmi di editing.
+
+## Nel pitch
+
+Trenta secondi sono un sesto del tempo, e la giuria vuole vedere l'applicazione che funziona. Due usi possibili:
+
+- **Come apertura:** il video presenta problema e soluzione, poi la demo dal vivo approfondisce una sola cosa, la sfida.
+- **Come riserva:** se la demo dal vivo si inceppa, il video mostra comunque l'app funzionante.
+
+Non conviene mostrare dal vivo le stesse identiche schermate subito dopo il video: sarebbe una ripetizione.
