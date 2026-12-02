@@ -57,7 +57,9 @@ Logo: `public/logo.svg`, `public/simbolo.svg`.
 schermate in tema chiaro e scuro, nessun errore in console (percorso completo con Playwright).
 
 ### Presentazione (`presentazione/`)
-HTML a slide, si apre dal server di sviluppo. 7 slide: copertina, problema, strutture,
+HTML a slide. Si apre in due modi: dal server (`http://localhost:5173/presentazione/`)
+oppure con doppio clic su `presentazione/index.html` (serve aver fatto `npm install` per i
+caratteri). Il telefono con l'app nella slide 4 funziona solo con `npm run dev` acceso. 7 slide: copertina, problema, strutture,
 soluzione (con l'app vera in un telefono), piattaforma, futuro/Cina, chiusura.
 Frecce/spazio/clic/swipe, **F** = schermo intero, `#n` = slide n.
 

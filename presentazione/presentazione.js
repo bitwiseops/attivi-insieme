@@ -1,3 +1,7 @@
+// L'anteprima dell'app vive sul server di sviluppo: aperta da file punta a localhost.
+const app = document.getElementById("app");
+if (app) app.src = location.protocol === "file:" ? "http://localhost:5173/" : app.dataset.src;
+
 // Navigazione: frecce, spazio, clic, swipe. F = schermo intero. Hash = slide.
 const slide = [...document.querySelectorAll(".slide")];
 const contatore = document.getElementById("contatore");

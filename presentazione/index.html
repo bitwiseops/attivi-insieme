@@ -4,12 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Attivi Insieme · Chi viene?</title>
-  <link rel="icon" type="image/svg+xml" href="/simbolo.svg" />
-  <script type="module">
-    import "@fontsource/atkinson-hyperlegible/400.css";
-    import "@fontsource/atkinson-hyperlegible/700.css";
-    import "@fontsource-variable/bricolage-grotesque";
-  </script>
+  <link rel="icon" type="image/svg+xml" href="../public/simbolo.svg" />
+  <!-- Percorsi relativi: funziona sia dal server di sviluppo sia aprendo il file -->
+  <link rel="stylesheet" href="../node_modules/@fontsource/atkinson-hyperlegible/400.css" />
+  <link rel="stylesheet" href="../node_modules/@fontsource/atkinson-hyperlegible/700.css" />
+  <link rel="stylesheet" href="../node_modules/@fontsource-variable/bricolage-grotesque/index.css" />
   <link rel="stylesheet" href="./stile.css" />
 </head>
 <body>
@@ -21,7 +20,7 @@
         <img src="../images/post-idea-3.jpg" alt="" />
       </div>
       <div class="cover-testo">
-        <img class="logo r" src="/logo.svg" alt="Attivi Insieme" width="300" height="66" />
+        <img class="logo r" src="../public/logo.svg" alt="Attivi Insieme" width="300" height="66" />
         <h1 class="r">Chi <span class="adesivo">viene?</span></h1>
         <p class="lead r">Il parco sotto casa diventa il posto dove ci si muove insieme.</p>
         <div class="strisce r" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -78,7 +77,7 @@
         </ol>
       </div>
       <div class="telefono r" aria-label="Anteprima dell'app">
-        <iframe src="/" title="Attivi Insieme, l'app" loading="lazy"></iframe>
+        <iframe id="app" data-src="/" title="Attivi Insieme, l'app" loading="lazy"></iframe>
       </div>
     </section>
 
@@ -133,7 +132,7 @@
 
     <!-- 7 · Chiusura -->
     <section class="slide s-fine" data-tono="chiaro" aria-label="Chiusura">
-      <img class="logo r" src="/logo.svg" alt="Attivi Insieme" width="300" height="66" />
+      <img class="logo r" src="../public/logo.svg" alt="Attivi Insieme" width="300" height="66" />
       <h2 class="r">Chi <span class="adesivo">viene?</span></h2>
       <p class="lead r">Attività leggere di comunità: non sostituiscono il medico. Ti senti male? Fermati. Emergenza: 112.</p>
       <p class="meta r">Team MadeToday · codice con licenza PolyForm Noncommercial</p>
@@ -147,6 +146,6 @@
   </nav>
   <div class="progresso" aria-hidden="true"><i id="barra"></i></div>
 
-  <script type="module" src="./presentazione.js"></script>
+  <script src="./presentazione.js" defer></script>
 </body>
 </html>
