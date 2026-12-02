@@ -12,7 +12,7 @@ le stesse regole sono in `.kiro/steering/` per Kiro.
 npm install
 npm run dev          # app: http://localhost:5173/  presentazione: http://localhost:5173/presentazione/
 npm test             # 25 test, incluso il test anti-regole (deve restare verde)
-npm run build        # dist/ statico (solo l'app, non la presentazione)
+npm run build        # dist/ statico con app e presentazione
 ```
 
 ## Cosa c'è
@@ -66,18 +66,17 @@ aggiornano a vicenda tramite il salvataggio locale; "Ricomincia la scena" la azz
 futuro/Cina, chiusura. Nel pitch la demo si fa sulla slide 5.
 Frecce/spazio/clic/swipe, **F** = schermo intero, `#n` = slide n.
 
-**Le foto (`images/`) NON sono nel repository** (vedi sotto). Servono in locale nella
-cartella `images/` alla radice con questi nomi:
-`pre-anziano-solo.jpg`, `pre-anziani-cilento.jpg`, `pre-un-gruppo-di-vecchi-uomini-che-parlano-in-un-parco.jpg`,
+Le foto sono in `images/` (alla copertina è stato cancellato il logo delle scarpe). Escluse da
+git: la foto con il watermark di un sito di foto stock e `post-idea-6-china.jpg` (non usata).
+Foto usate:
+`pre-anziano-solo.jpg`, `pre-anziani-cilento.jpg`,
 `parchi-esistenti-proclamazione.jpg`, `parchi-esistenti-proclamazione-dimostrazione-calisthenics.jpg`,
 `post-idea-1.jpg`, `post-idea-2.jpg`, `post-idea-3.jpg`, `post-idea-4-china.png`, `post-idea-5-china.jpg`.
 
 ## Cosa manca (in ordine di priorità)
 
-1. **Sostituire le foto problematiche** (regola "niente marchi"):
-   - `pre-un-gruppo-di-vecchi-uomini-...jpg` ha il watermark di un sito di foto stock: sostituirla.
-   - `post-idea-3.jpg` (copertina): scarpa con logo visibile, ritagliare o cambiare.
-   - Le foto dell'inaugurazione mostrano persone reali riconoscibili: ok nel pitch, non pubblicarle.
+1. **Foto**: quelle dell'inaugurazione mostrano persone reali riconoscibili a un evento
+   pubblico. Valutare se sostituirle prima della consegna.
 2. **Video di Flavio nella presentazione**: aggiungere una slide in `presentazione/index.html`:
    ```html
    <section class="slide" data-tono="scuro" aria-label="Video">
@@ -86,8 +85,9 @@ cartella `images/` alla radice con questi nomi:
    ```
    Il contatore delle slide si aggiorna da solo. Video pesanti: tenerli fuori da git o in `video/` con Git LFS.
 3. **Video di riserva della demo** (se il Wi-Fi in sala cade la mappa non si carica; la lista resta).
-4. **Pubblicare la demo** (facoltativo): `npm run build` e GitHub Pages dalla cartella `dist/`
-   (`base: "./"` è già impostato). La fotocamera non serve, quindi basta HTTP statico.
+4. **GitHub Pages**: `.github/workflows/pages.yml` pubblica `dist/` (app + presentazione) a ogni
+   push su `main`. Da attivare una volta: Settings → Pages → Source: **GitHub Actions**.
+   Indirizzi: `https://bitwiseops.github.io/attivi-insieme/` e `.../attivi-insieme/presentazione/`.
 5. **Rilettura dei testi** di `src/core/testi.ts` da parte di chi non li ha scritti (obbligo in `AGENTS.md`).
 6. **Prove del pitch con cronometro**: 20 s problema, ~1:45 demo, 30 s video, chiusura.
    Percorso consigliato: slide 5 della presentazione → Maria tocca "Lancia la sfida" →

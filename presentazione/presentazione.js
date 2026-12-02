@@ -1,5 +1,10 @@
 // L'anteprima dell'app vive sul server di sviluppo: aperta da file punta a localhost.
-const BASE = location.protocol === "file:" ? "http://localhost:5173/" : "/";
+// Relativo: funziona in sviluppo (/presentazione/) e su GitHub Pages (/repo/presentazione/).
+const BASE = location.protocol === "file:" ? "http://localhost:5173/" : "../";
+// Aperta da file, logo e icona stanno in public/.
+if (location.protocol === "file:") {
+  document.querySelectorAll('img[src="../logo.svg"]').forEach((i) => (i.src = "../public/logo.svg"));
+}
 const app = document.getElementById("app");
 if (app) app.src = BASE;
 

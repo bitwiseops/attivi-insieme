@@ -12,5 +12,6 @@ node_modules/
 # Build
 dist/
 
-# Foto della presentazione: diritti e marchi da verificare, restano in locale
-images/
+# Foto escluse: watermark di un sito di foto stock / non usate
+images/pre-un-gruppo-di-vecchi-uomini-che-parlano-in-un-parco.jpg
+images/post-idea-6-china.jpg

@@ -88,9 +88,9 @@ figure { clip-path: inset(0 100% 0 0 round 22px); }
 
 /* ── 2 Problema ── */
 .s-problema { grid-template-columns: 1fr 1fr; }
-.mosaico { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 18px; height: 82vh; }
-.mosaico .m1 { grid-column: 1 / -1; filter: grayscale(0.85) contrast(1.05); }
-.mosaico .m2, .mosaico .m3 { filter: grayscale(0.85); }
+.mosaico { display: grid; grid-template-rows: 1.1fr 0.9fr; gap: 18px; height: 82vh; }
+.mosaico .m1 { filter: grayscale(0.85) contrast(1.05); }
+.mosaico .m2 { filter: grayscale(0.85); }
 .numeri { list-style: none; padding: 0; margin: 4vh 0 3vh; display: grid; gap: 2vh; }
 .numeri li { display: flex; align-items: baseline; gap: 0.5em; }
 .numeri strong { font-family: var(--titoli); font-size: 2.6em; line-height: 1; color: var(--sole); min-width: 2.4ch; font-variant-numeric: tabular-nums; }
